@@ -17,17 +17,19 @@ const FIELDS = [
   ["gp", "Grade point"]
 ];
 
-const STORE_KEY = "markslens.mappings.v1";
+const STORE = globalThis.MarkslensMappingStore;
 const state = { raw: null, mapping: {}, labels: {}, saved: null };
 
 function el(id) { return document.getElementById(id); }
 
 function readStore() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { return {}; }
+  const all = STORE.allSync();
+  return all || {};
 }
 
 function writeStore(store) {
-  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  const record = store[state.raw.signature];
+  if (record) STORE.set(state.raw.signature, record);
 }
 
 function sampleValues(raw, index, count = 4) {

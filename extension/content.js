@@ -15,7 +15,16 @@
 
   // chrome.storage inside the extension, localStorage when the same panel runs
   // in a plain page for testing
-  const store = {
+  const shared = globalThis.MarkslensMappingStore;
+  const store = shared ? {
+    read(cb) { shared.all(cb); },
+    write(all, cb) {
+      const keys = Object.keys(all);
+      if (!keys.length) { if (cb) cb(); return; }
+      let left = keys.length;
+      keys.forEach((k) => shared.set(k, all[k], () => { left -= 1; if (!left && cb) cb(); }));
+    }
+  } : {
     read(cb) {
       try {
         if (globalThis.chrome && chrome.storage && chrome.storage.local) {

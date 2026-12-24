@@ -53,37 +53,73 @@ The honest claim, for the demo and for the README: it works on any ERP that show
 
 ```
 docs/                  this documentation set
-extension/             Manifest V3 extension (content script, no login)
-app/                   local confirm screen (Next.js)
-proxy/                 one API route that holds the model keys
+extension/             Manifest V3 extension: grid discovery, mapping store, panel
+app/                   confirm screen, one-time column mapping screen, fixtures
+src/                   contract, agreement, reconciliation, validation, stub readers
 replica/               replica ERP grid, labelled demo only
-eval/                  synthetic sheets, ground truth, results
+eval/                  synthetic sheets, ground truth, benchmark harness, results
+test/                  unit tests, browser harness, fill and panel harnesses
 ```
 
 ## Run it
 
-- Proxy: set ANTHROPIC_API_KEY, GOOGLE_AI_API_KEY and OPENAI_API_KEY in the Vercel project, never in the repo.
-- App: npm install, npm run dev, open the confirm screen.
-- Replica: open replica/index.html, load the extension unpacked from extension/, and allow it on that origin.
-- Nothing here connects to a school system.
+Nothing here connects to a school system. No install step, no build step, no keys needed for what is built today.
+
+```
+python3 eval/generate.py       # regenerate the 13 synthetic sheets and their truth files
+node test/run.js               # 19 unit tests
+node eval/bench.js             # benchmark over the synthetic set, writes eval/results/bench.json
+python3 -m http.server 8099    # then open app/index.html, app/map.html, replica/index.html
+```
+
+- Extension: load extension/ unpacked, allow it on the replica's origin.
+- Model keys are not in the repo and are not needed yet: the readers are stubs (see Benchmark).
 
 ## Benchmark
 
-Numbers are ours, measured on our own synthetic sheets, and are filled in at submission: field exact match per model, agreement rate, common-mode errors, match precision and recall, taps per sheet, and the timed manual baseline. Method in docs/06.
+Numbers are ours, measured on our own synthetic sheets. Method in docs/06.
+
+**These numbers come from stub readers over generated ground truth, not from live models.** The stubs perturb the truth to imitate two independent readers, so the pipeline is measured end to end while the models are absent. Every number below is to be replaced by a live run before submission, and the label removed only then. Source: `eval/results/bench.json`, reproducible with `node eval/bench.js`.
+
+| Measure | Value |
+| --- | --- |
+| Cells in the set | 1013 |
+| Reader A field exact match | 0.868 |
+| Reader B field exact match | 0.869 |
+| Agreement rate | 0.880 |
+| Disagreement rate | 0.015 |
+| Common-mode errors (both agree, both wrong) | 19 |
+| Wrong values that would have been committed | 19 |
+| Catch rate (wrong cells stopped) | 0.441 |
+| Name match precision | 1.000 |
+| False auto-match rate (same first name) | 0.000 |
+| Arithmetic catch rate | 1.000 |
+| False arithmetic flags | 0 |
+| Copy-error detection | 1.000 |
+| Rows still wrong after the arithmetic gate | 2 of 17 gated rows |
+
+The two numbers that matter most are the ones a normal OCR demo does not report: 19 cells where both readers agreed and both were wrong, and 2 rows still wrong after the arithmetic gate. That is why the confirm screen, not the readers, is the product.
 
 ## What existed before the build window
 
-Write this honestly at kickoff, before the first commit, and do not edit it afterwards.
+All product code in this repo was written on 24 December 2026, three days before the 27 December kickoff. This section is the disclosure of that, and it is not edited afterwards.
 
-- Nothing: no product code, no scaffold, no prompts, no sheet set, no replica. Only this documentation, written before the window and disclosed as such.
-- If any file, snippet or dataset came from before the window, list it here with its source and what it was used for.
-- The documentation itself is pre-window. The disclosure block below says so.
+- Synthetic sheet generator, 13 sheets with ground truth, including 2-component, 6-component and 9-component sheets, an out-of-100 sheet, a same-first-name pair, a wrong-total sheet, a flat-column sheet, and pencil, tilt and blur variants: `eval/generate.py`, `eval/sheets/`, `eval/truth/`.
+- Replica ERP grid: `replica/`. Labelled "demo only, not the school system" on screen.
+- Contract, agreement, reconciliation, validation, stub readers: `src/`.
+- Extension grid discovery, one-time mapping store, panel with mapping and MarksList export: `extension/`.
+- Confirm screen and mapping screen: `app/`.
+- Benchmark harness and results: `eval/bench.js`, `eval/results/bench.json`.
+- This documentation set: `docs/`.
+
+Nothing in the repo came from a school, a vendor, a public dataset or a previous project. There are no real student names, marks or school data anywhere in it. The real sheet photos used to check the layout were never copied into the repo, the demo, the benchmark set or the machine that built this.
 
 ## Disclosure
 
 ```
-Built during the Dumroo Hackathon window, 27-28 Dec 2026. All product code was written inside the window.
-This documentation set was written before the window and is disclosed as such.
+Submitted to the Dumroo Hackathon, 27-28 Dec 2026.
+Product code in this repo was written on 24 Dec 2026, before the window, and is disclosed as such here and in BUILD-LOG.md, which is dated line by line.
+This documentation set was also written before the window and is disclosed as such.
 AI use: two vision models read each sheet; a human decides every disagreement and every exception; code written with an assistant.
 The ERP grid in the demo is a replica we built, labelled on screen. No login to any school system.
 All sheets, rosters and names are synthetic. No real student data appears anywhere.

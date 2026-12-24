@@ -256,7 +256,12 @@ el("grid").addEventListener("change", () => {
 el("fill").addEventListener("click", () => {
   const frame = el("frame");
   const G = window.MarkslensGrid;
-  const grid = G.findGrid(frame.contentDocument);
+  const store = window.MarkslensMappingStore;
+  const grid = store ? store.gridFor(frame.contentDocument, G) : G.findGrid(frame.contentDocument);
+  if (!grid) {
+    el("fill-status").textContent = "This grid's columns are not mapped yet. Open map.html, map them once, then come back.";
+    return;
+  }
   const open = grid.components.map((c) => c.label);
   const all = decisionsForGrid();
   const ready = all.filter((d) => open.includes(d.componentLabel));
