@@ -1,0 +1,258 @@
+{
+ "sheetId": "sheet-05",
+ "seed": 15,
+ "header": {
+  "session": "2026-27",
+  "subject": "English",
+  "section": "7-A",
+  "teacher": "A. Bhatt"
+ },
+ "components": [
+  {
+   "key": "reading",
+   "label": "Reading",
+   "max": 5
+  },
+  {
+   "key": "writing",
+   "label": "Writing",
+   "max": 5
+  }
+ ],
+ "maxMarks": 5,
+ "rows": [
+  {
+   "serial": 1,
+   "admNo": "2202",
+   "name": "Aarav Reddy",
+   "marks": {
+    "reading": null,
+    "writing": 1
+   },
+   "absent": [
+    "reading"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 1,
+    "writtenTest": null,
+    "total": 1
+   },
+   "totalFA_true": 1
+  },
+  {
+   "serial": 2,
+   "admNo": "2205",
+   "name": "Yash Khan",
+   "marks": {
+    "reading": 3,
+    "writing": 3
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 6,
+    "writtenTest": 13,
+    "total": 19
+   },
+   "totalFA_true": 6
+  },
+  {
+   "serial": 3,
+   "admNo": "2207",
+   "name": "Ishaan Rao",
+   "marks": {
+    "reading": 5,
+    "writing": 4
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "writing": 4
+   },
+   "printedTotals": {
+    "totalFA": 9,
+    "writtenTest": 11,
+    "total": 20
+   },
+   "totalFA_true": 9
+  },
+  {
+   "serial": 4,
+   "admNo": "2211",
+   "name": "Meera Gupta",
+   "marks": {
+    "reading": 4,
+    "writing": 4
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 8,
+    "writtenTest": 9,
+    "total": 17
+   },
+   "totalFA_true": 8
+  },
+  {
+   "serial": 5,
+   "admNo": "2212",
+   "name": "Aarav Patel",
+   "marks": {
+    "reading": 1,
+    "writing": 1
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 2,
+    "writtenTest": 11,
+    "total": 13
+   },
+   "totalFA_true": 2
+  },
+  {
+   "serial": 6,
+   "admNo": "2215",
+   "name": "Aditya Sharma",
+   "marks": {
+    "reading": 5,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 10,
+    "writtenTest": 6,
+    "total": 16
+   },
+   "totalFA_true": 10
+  },
+  {
+   "serial": 7,
+   "admNo": "2218",
+   "name": "Meera Singh",
+   "marks": {
+    "reading": 3,
+    "writing": 1
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 4,
+    "writtenTest": 17,
+    "total": 21
+   },
+   "totalFA_true": 4
+  },
+  {
+   "serial": 8,
+   "admNo": "2221",
+   "name": "Rohan Gupta",
+   "marks": {
+    "reading": 4,
+    "writing": 3
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "reading": 2,
+    "writing": 3
+   },
+   "printedTotals": {
+    "totalFA": 7,
+    "writtenTest": 20,
+    "total": 27
+   },
+   "totalFA_true": 7
+  },
+  {
+   "serial": 9,
+   "admNo": "2224",
+   "name": "Ritika Mehta",
+   "marks": {
+    "reading": 4,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "reading": 0
+   },
+   "printedTotals": {
+    "totalFA": 9,
+    "writtenTest": null,
+    "total": 9
+   },
+   "totalFA_true": 9
+  },
+  {
+   "serial": 10,
+   "admNo": "2229",
+   "name": "Priya Sethi",
+   "marks": {
+    "reading": 1,
+    "writing": null
+   },
+   "absent": [
+    "writing"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 1,
+    "writtenTest": 19,
+    "total": 20
+   },
+   "totalFA_true": 1
+  },
+  {
+   "serial": 11,
+   "admNo": "2231",
+   "name": "Sara Rao",
+   "marks": {
+    "reading": 5,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 10,
+    "writtenTest": 7,
+    "total": 17
+   },
+   "totalFA_true": 10
+  },
+  {
+   "serial": 12,
+   "admNo": "2234",
+   "name": "Kavya Desai",
+   "marks": {
+    "reading": null,
+    "writing": 4
+   },
+   "absent": [
+    "reading"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 4,
+    "writtenTest": 17,
+    "total": 21
+   },
+   "totalFA_true": 4
+  }
+ ],
+ "style": {
+  "ink": "pen"
+ },
+ "image": "eval/sheets/sheet-05.png"
+}

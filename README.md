@@ -1,0 +1,91 @@
+# README skeleton (repo root)
+
+One photo of the paper marks list becomes the component grids in the school ERP. Two vision models read the sheet, the sheet's own arithmetic and ranges are checked, the rows are reconciled against the roster that is already on the ERP page, a teacher decides every disagreement and every exception, and the extension writes cells and stops. Nothing reaches the official record until the teacher presses the ERP's own Save.
+
+It is not OCR that copies a paper sheet. It is a check that stops a wrong mark becoming an official one, including when the paper sheet itself is wrong.
+
+Demo video: [link, under 3 minutes, added before submission].
+
+## What it does
+
+- One sheet, any number of components: the paper list carries every component of one subject and section at once, the ERP opens one component at a time, and one photo plus one confirm fills all of them. Two columns, six or ten, the code reads the count from the sheet.
+- Nothing auto-commits: a cell is written only when the two readers agree and the row is reconciled, or when a human decides it.
+- The extension never logs in, never presses Save, and never touches totals, Grade or GP.
+- It works on any ERP that shows the marks grid as a table, with one mapping step the first time and a file export for the rest. AWES is the only system verified.
+- Everything in the repo is synthetic: no real student names, marks or school data.
+
+## Judging criteria to feature
+
+Official criteria were not published as of 24 Dec 2026. Fill this table at kickoff from #project-submissions, before writing code, and delete this sentence.
+
+*Criteria to feature (criterion column to be filled at kickoff)*
+
+| | Feature | Where to see it |
+| --- | --- | --- |
+| TODO: criterion 1 | One photo to six component grids | demo 0:35 to 2:20 |
+| TODO: criterion 2 | Two-model agreement, no auto-pick | docs/02, docs/03 |
+| TODO: criterion 3 | Reconciliation against the live roster | docs/03, demo 1:15 |
+| TODO: criterion 4 | Human decides every exception | docs/01, docs/03 |
+| TODO: criterion 5 | Measured accuracy, not claimed | docs/06 |
+| TODO: criterion 6 | Rules and privacy respected | docs/07 |
+
+## How it works
+
+1. Extraction: two vision models read the same photo, each returning the same JSON contract with per-field confidence.
+2. Validation: the sheet's own arithmetic, ranges and plausibility are checked, so a sheet that contradicts itself is flagged rather than copied.
+3. Roster: the extension reads Admission No, Roll No and Name from the ERP grid that is already open, and the values already in the cells.
+4. Reconciliation: rows are matched to the roster by admission number, then name, and only exceptions reach the teacher.
+5. Fill: the extension writes the decided marks into the grid, component by component, and stops before Save.
+
+## Works on any ERP, with any column count
+
+Nothing in the grid path is built around one product or one subject. AWES is the first adapter and the only system verified against; everything else goes through the generic path.
+
+- Discovery by header vocabulary: candidate tables are scored by how many known header synonyms they carry, never by column index, page path or DOM class.
+- Column count is read from the sheet and from the grid every time. Two component columns, six or ten all work; there is no constant to tune.
+- A one-time column mapping step for an ERP whose headers we do not recognise: the teacher clicks the headers to say which is which, it takes seconds, and the mapping is remembered per site and per grid signature.
+- Per-ERP adapters are an optimisation, not the mechanism: AWES is the first, and an adapter only shortens a step the generic path already does.
+- An ERP with no fillable grid gets the file route: the file is generated in that ERP's own template when one can be seen, otherwise in the generic MarksList shape.
+
+The honest claim, for the demo and for the README: it works on any ERP that shows the marks grid as a table on the page, with one mapping step the first time on a new ERP, and a file export for the rest. AWES is the only system we verified against; the generic path is tested on the replica and on synthetic pages, not on other live school systems.
+
+## Repo layout
+
+```
+docs/                  this documentation set
+extension/             Manifest V3 extension (content script, no login)
+app/                   local confirm screen (Next.js)
+proxy/                 one API route that holds the model keys
+replica/               replica ERP grid, labelled demo only
+eval/                  synthetic sheets, ground truth, results
+```
+
+## Run it
+
+- Proxy: set ANTHROPIC_API_KEY, GOOGLE_AI_API_KEY and OPENAI_API_KEY in the Vercel project, never in the repo.
+- App: npm install, npm run dev, open the confirm screen.
+- Replica: open replica/index.html, load the extension unpacked from extension/, and allow it on that origin.
+- Nothing here connects to a school system.
+
+## Benchmark
+
+Numbers are ours, measured on our own synthetic sheets, and are filled in at submission: field exact match per model, agreement rate, common-mode errors, match precision and recall, taps per sheet, and the timed manual baseline. Method in docs/06.
+
+## What existed before the build window
+
+Write this honestly at kickoff, before the first commit, and do not edit it afterwards.
+
+- Nothing: no product code, no scaffold, no prompts, no sheet set, no replica. Only this documentation, written before the window and disclosed as such.
+- If any file, snippet or dataset came from before the window, list it here with its source and what it was used for.
+- The documentation itself is pre-window. The disclosure block below says so.
+
+## Disclosure
+
+```
+Built during the Dumroo Hackathon window, 27-28 Dec 2026. All product code was written inside the window.
+This documentation set was written before the window and is disclosed as such.
+AI use: two vision models read each sheet; a human decides every disagreement and every exception; code written with an assistant.
+The ERP grid in the demo is a replica we built, labelled on screen. No login to any school system.
+All sheets, rosters and names are synthetic. No real student data appears anywhere.
+Benchmark numbers are ours, measured on our own synthetic sheets, not vendor benchmarks.
+```

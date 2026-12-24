@@ -1,0 +1,370 @@
+{
+ "sheetId": "sheet-07",
+ "seed": 17,
+ "header": {
+  "session": "2026-27",
+  "subject": "Mathematics",
+  "section": "10-A",
+  "teacher": "R. Kulkarni"
+ },
+ "components": [
+  {
+   "key": "conceptual_understanding",
+   "label": "Conceptual Understanding",
+   "max": 100
+  },
+  {
+   "key": "spatial_relationships",
+   "label": "Spatial Relationships",
+   "max": 100
+  },
+  {
+   "key": "unit_conversion",
+   "label": "Unit Conversion",
+   "max": 100
+  },
+  {
+   "key": "procedural_ability",
+   "label": "Procedural Ability",
+   "max": 100
+  },
+  {
+   "key": "problem_solving",
+   "label": "Problem Solving",
+   "max": 100
+  },
+  {
+   "key": "mathematical_sensibility",
+   "label": "Mathematical Sensibility",
+   "max": 100
+  }
+ ],
+ "maxMarks": 100,
+ "rows": [
+  {
+   "serial": 1,
+   "admNo": "2301",
+   "name": "Kavya Sethi",
+   "marks": {
+    "conceptual_understanding": 61,
+    "spatial_relationships": 93,
+    "unit_conversion": 27,
+    "procedural_ability": 77,
+    "problem_solving": 64,
+    "mathematical_sensibility": 75
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 397,
+    "writtenTest": 19,
+    "total": 416
+   },
+   "totalFA_true": 397
+  },
+  {
+   "serial": 2,
+   "admNo": "2303",
+   "name": "Faiz Sharma",
+   "marks": {
+    "conceptual_understanding": 49,
+    "spatial_relationships": 95,
+    "unit_conversion": 66,
+    "procedural_ability": 32,
+    "problem_solving": null,
+    "mathematical_sensibility": 84
+   },
+   "absent": [],
+   "blank": [
+    "problem_solving"
+   ],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 326,
+    "writtenTest": 20,
+    "total": 346
+   },
+   "totalFA_true": 326
+  },
+  {
+   "serial": 3,
+   "admNo": "2308",
+   "name": "Om Khan",
+   "marks": {
+    "conceptual_understanding": 88,
+    "spatial_relationships": null,
+    "unit_conversion": 30,
+    "procedural_ability": 30,
+    "problem_solving": 24,
+    "mathematical_sensibility": 95
+   },
+   "absent": [
+    "spatial_relationships"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 267,
+    "writtenTest": 15,
+    "total": 282
+   },
+   "totalFA_true": 267
+  },
+  {
+   "serial": 4,
+   "admNo": "2310",
+   "name": "Priya Reddy",
+   "marks": {
+    "conceptual_understanding": null,
+    "spatial_relationships": null,
+    "unit_conversion": 95,
+    "procedural_ability": 56,
+    "problem_solving": 64,
+    "mathematical_sensibility": null
+   },
+   "absent": [
+    "conceptual_understanding"
+   ],
+   "blank": [
+    "spatial_relationships",
+    "mathematical_sensibility"
+   ],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 215,
+    "writtenTest": 20,
+    "total": 235
+   },
+   "totalFA_true": 215
+  },
+  {
+   "serial": 5,
+   "admNo": "2313",
+   "name": "Diya Bose",
+   "marks": {
+    "conceptual_understanding": 30,
+    "spatial_relationships": 83,
+    "unit_conversion": 30,
+    "procedural_ability": 33,
+    "problem_solving": 86,
+    "mathematical_sensibility": 41
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "problem_solving": 72
+   },
+   "printedTotals": {
+    "totalFA": 303,
+    "writtenTest": 18,
+    "total": 321
+   },
+   "totalFA_true": 303
+  },
+  {
+   "serial": 6,
+   "admNo": "2316",
+   "name": "Dev Bose",
+   "marks": {
+    "conceptual_understanding": 56,
+    "spatial_relationships": 51,
+    "unit_conversion": 64,
+    "procedural_ability": null,
+    "problem_solving": 35,
+    "mathematical_sensibility": 56
+   },
+   "absent": [
+    "procedural_ability"
+   ],
+   "blank": [],
+   "crossedOut": {
+    "spatial_relationships": 68
+   },
+   "printedTotals": {
+    "totalFA": 262,
+    "writtenTest": 14,
+    "total": 276
+   },
+   "totalFA_true": 262
+  },
+  {
+   "serial": 7,
+   "admNo": "2318",
+   "name": "Aditya Gupta",
+   "marks": {
+    "conceptual_understanding": 93,
+    "spatial_relationships": 92,
+    "unit_conversion": 61,
+    "procedural_ability": 86,
+    "problem_solving": 80,
+    "mathematical_sensibility": 53
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "unit_conversion": 62,
+    "problem_solving": 58
+   },
+   "printedTotals": {
+    "totalFA": 465,
+    "writtenTest": 18,
+    "total": 483
+   },
+   "totalFA_true": 465
+  },
+  {
+   "serial": 8,
+   "admNo": "2323",
+   "name": "Ishaan Nair",
+   "marks": {
+    "conceptual_understanding": null,
+    "spatial_relationships": 96,
+    "unit_conversion": null,
+    "procedural_ability": 45,
+    "problem_solving": 64,
+    "mathematical_sensibility": 51
+   },
+   "absent": [
+    "conceptual_understanding",
+    "unit_conversion"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 256,
+    "writtenTest": 14,
+    "total": 270
+   },
+   "totalFA_true": 256
+  },
+  {
+   "serial": 9,
+   "admNo": "2326",
+   "name": "Meera Gupta",
+   "marks": {
+    "conceptual_understanding": null,
+    "spatial_relationships": 25,
+    "unit_conversion": 94,
+    "procedural_ability": 81,
+    "problem_solving": 94,
+    "mathematical_sensibility": null
+   },
+   "absent": [
+    "mathematical_sensibility"
+   ],
+   "blank": [
+    "conceptual_understanding"
+   ],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 294,
+    "writtenTest": 10,
+    "total": 304
+   },
+   "totalFA_true": 294
+  },
+  {
+   "serial": 10,
+   "admNo": "2327",
+   "name": "Rohan Khan",
+   "marks": {
+    "conceptual_understanding": 83,
+    "spatial_relationships": 30,
+    "unit_conversion": 25,
+    "procedural_ability": 62,
+    "problem_solving": 36,
+    "mathematical_sensibility": 27
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "unit_conversion": 60
+   },
+   "printedTotals": {
+    "totalFA": 263,
+    "writtenTest": 13,
+    "total": 276
+   },
+   "totalFA_true": 263
+  },
+  {
+   "serial": 11,
+   "admNo": "2332",
+   "name": "Priya Rao",
+   "marks": {
+    "conceptual_understanding": null,
+    "spatial_relationships": 39,
+    "unit_conversion": null,
+    "procedural_ability": 48,
+    "problem_solving": 69,
+    "mathematical_sensibility": 77
+   },
+   "absent": [
+    "conceptual_understanding",
+    "unit_conversion"
+   ],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 233,
+    "writtenTest": 9,
+    "total": 242
+   },
+   "totalFA_true": 233
+  },
+  {
+   "serial": 12,
+   "admNo": "2334",
+   "name": "Aarav Reddy",
+   "marks": {
+    "conceptual_understanding": null,
+    "spatial_relationships": 28,
+    "unit_conversion": 65,
+    "procedural_ability": 92,
+    "problem_solving": 60,
+    "mathematical_sensibility": 33
+   },
+   "absent": [],
+   "blank": [
+    "conceptual_understanding"
+   ],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 278,
+    "writtenTest": 16,
+    "total": 294
+   },
+   "totalFA_true": 278
+  },
+  {
+   "serial": 13,
+   "admNo": "2336",
+   "name": "Tanvi Joshi",
+   "marks": {
+    "conceptual_understanding": 40,
+    "spatial_relationships": 43,
+    "unit_conversion": null,
+    "procedural_ability": 73,
+    "problem_solving": 43,
+    "mathematical_sensibility": 92
+   },
+   "absent": [],
+   "blank": [
+    "unit_conversion"
+   ],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 291,
+    "writtenTest": 13,
+    "total": 304
+   },
+   "totalFA_true": 291
+  }
+ ],
+ "style": {
+  "ink": "pencil",
+  "blur": true
+ },
+ "image": "eval/sheets/sheet-07.png"
+}

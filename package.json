@@ -1,0 +1,12 @@
+{
+  "name": "markslens",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Photo to ERP marks grid, with two readers, reconciliation, validation and a human on every exception.",
+  "scripts": {
+    "generate": "python3 eval/generate.py",
+    "test": "node test/run.js",
+    "bench": "node eval/bench.js"
+  }
+}

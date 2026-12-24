@@ -1,0 +1,269 @@
+{
+ "sheetId": "sheet-09",
+ "seed": 19,
+ "header": {
+  "session": "2026-27",
+  "subject": "English",
+  "section": "7-B",
+  "teacher": "A. Bhatt"
+ },
+ "components": [
+  {
+   "key": "reading",
+   "label": "Reading",
+   "max": 5
+  },
+  {
+   "key": "writing",
+   "label": "Writing",
+   "max": 5
+  }
+ ],
+ "maxMarks": 5,
+ "rows": [
+  {
+   "serial": 1,
+   "admNo": "2302",
+   "name": "Ritika Sethi",
+   "marks": {
+    "reading": 3,
+    "writing": 3
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 6,
+    "writtenTest": 10,
+    "total": 16
+   },
+   "totalFA_true": 6
+  },
+  {
+   "serial": 2,
+   "admNo": "2304",
+   "name": "Kavya Nair",
+   "marks": {
+    "reading": 3,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {
+    "reading": 4
+   },
+   "printedTotals": {
+    "totalFA": 8,
+    "writtenTest": 15,
+    "total": 23
+   },
+   "totalFA_true": 8
+  },
+  {
+   "serial": 3,
+   "admNo": "2307",
+   "name": "Faiz Gupta",
+   "marks": {
+    "reading": 5,
+    "writing": null
+   },
+   "absent": [],
+   "blank": [
+    "writing"
+   ],
+   "crossedOut": {
+    "reading": 0
+   },
+   "printedTotals": {
+    "totalFA": 5,
+    "writtenTest": 13,
+    "total": 18
+   },
+   "totalFA_true": 5
+  },
+  {
+   "serial": 4,
+   "admNo": "2310",
+   "name": "Dev Iyer",
+   "marks": {
+    "reading": 5,
+    "writing": 4
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 9,
+    "writtenTest": 19,
+    "total": 28
+   },
+   "totalFA_true": 9
+  },
+  {
+   "serial": 5,
+   "admNo": "2314",
+   "name": "Faiz Bose",
+   "marks": {
+    "reading": 2,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 7,
+    "writtenTest": 8,
+    "total": 15
+   },
+   "totalFA_true": 7
+  },
+  {
+   "serial": 6,
+   "admNo": "2316",
+   "name": "Aarav Gupta",
+   "marks": {
+    "reading": 5,
+    "writing": 2
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 7,
+    "writtenTest": null,
+    "total": 7
+   },
+   "totalFA_true": 7
+  },
+  {
+   "serial": 7,
+   "admNo": "2318",
+   "name": "Priya Singh",
+   "marks": {
+    "reading": 3,
+    "writing": 3
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 6,
+    "writtenTest": 7,
+    "total": 13
+   },
+   "totalFA_true": 6
+  },
+  {
+   "serial": 8,
+   "admNo": "2322",
+   "name": "Zoya Gupta",
+   "marks": {
+    "reading": 1,
+    "writing": 1
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 2,
+    "writtenTest": 19,
+    "total": 21
+   },
+   "totalFA_true": 2
+  },
+  {
+   "serial": 9,
+   "admNo": "2325",
+   "name": "Zoya Reddy",
+   "marks": {
+    "reading": 5,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 10,
+    "writtenTest": 17,
+    "total": 27
+   },
+   "totalFA_true": 10
+  },
+  {
+   "serial": 10,
+   "admNo": "2328",
+   "name": "Tanvi Desai",
+   "marks": {
+    "reading": 4,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 9,
+    "writtenTest": 12,
+    "total": 21
+   },
+   "totalFA_true": 9
+  },
+  {
+   "serial": 11,
+   "admNo": "2330",
+   "name": "Sara Khan",
+   "marks": {
+    "reading": 3,
+    "writing": 5
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 8,
+    "writtenTest": 11,
+    "total": 19
+   },
+   "totalFA_true": 8
+  },
+  {
+   "serial": 12,
+   "admNo": "2334",
+   "name": "Rohan Patel",
+   "marks": {
+    "reading": 5,
+    "writing": 2
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 7,
+    "writtenTest": 13,
+    "total": 20
+   },
+   "totalFA_true": 7
+  },
+  {
+   "serial": 13,
+   "admNo": "2338",
+   "name": "Zoya Sethi",
+   "marks": {
+    "reading": 5,
+    "writing": 3
+   },
+   "absent": [],
+   "blank": [],
+   "crossedOut": {},
+   "printedTotals": {
+    "totalFA": 8,
+    "writtenTest": 11,
+    "total": 19
+   },
+   "totalFA_true": 8
+  }
+ ],
+ "style": {
+  "ink": "pencil"
+ },
+ "image": "eval/sheets/sheet-09.png"
+}
