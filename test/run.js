@@ -1,0 +1,155 @@
+// Unit tests for the pure modules. The DOM path is covered by test/harness.html.
+import assert from "node:assert/strict";
+import { compareCell } from "../src/agree.js";
+import { reconcile } from "../src/match.js";
+import { checkArithmetic, checkRanges, checkCopyError, compareWithExisting } from "../src/validate.js";
+import { validateResponse } from "../src/contract.js";
+
+let pass = 0;
+const failures = [];
+function test(name, fn) {
+  try { fn(); pass += 1; console.log("PASS", name); }
+  catch (err) { failures.push([name, err]); console.log("FAIL", name, "-", err.message); }
+}
+
+const comps = [{ key: "a", max: 5 }, { key: "b", max: 5 }, { key: "c", max: 5 }];
+
+test("agreement commits when values match with confidence", () => {
+  const r = compareCell({ value: 4, confidence: 0.97 }, { value: 4, confidence: 0.95 }, 5);
+  assert.equal(r.status, "agreed");
+  assert.equal(r.value, 4);
+});
+
+test("disagreement never picks the more confident reader", () => {
+  const r = compareCell({ value: 7, confidence: 0.99 }, { value: 1, confidence: 0.55 }, 5);
+  assert.equal(r.status, "disagree");
+  assert.equal(r.value, null);
+});
+
+test("a dash from both readers is absent, not zero", () => {
+  const r = compareCell({ value: null, confidence: 0.9, dash: true }, { value: null, confidence: 0.9, dash: true }, 5);
+  assert.equal(r.status, "absent");
+  assert.equal(r.value, null);
+});
+
+test("a blank from both readers is blank, not absent", () => {
+  const r = compareCell({ value: null, confidence: 0.9, blank: true }, { value: null, confidence: 0.9, blank: true }, 5);
+  assert.equal(r.status, "blank");
+});
+
+test("a low-confidence agreement goes to a human", () => {
+  const r = compareCell({ value: 4, confidence: 0.6 }, { value: 4, confidence: 0.9 }, 5);
+  assert.equal(r.status, "low_confidence");
+});
+
+test("out of range is flagged, not clamped", () => {
+  const r = compareCell({ value: 9, confidence: 0.99 }, { value: 9, confidence: 0.99 }, 5);
+  assert.equal(r.status, "range_fail");
+  assert.equal(r.value, 9);
+});
+
+test("spelling and case variants are one person when the roster holds one", () => {
+  const roster = [{ admissionNo: "2290", rollNo: "1", name: "Ritika Singh" }];
+  const out = reconcile([{ index: 0, admNo: "", name: "RITIKA" }], roster);
+  assert.equal(out.decisions[0].status, "matched");
+  assert.equal(out.decisions[0].method, "name_variant");
+});
+
+test("two candidates stay ambiguous, with both shown", () => {
+  const roster = [
+    { admissionNo: "2290", rollNo: "1", name: "Ritika Singh" },
+    { admissionNo: "2293", rollNo: "2", name: "Ritika Sharma" }
+  ];
+  const out = reconcile([{ index: 0, admNo: "", name: "Ritika S." }], roster);
+  assert.equal(out.decisions[0].exception, "ambiguous_name");
+  assert.equal(out.decisions[0].candidates.length, 2);
+});
+
+test("admission number beats a name that points elsewhere", () => {
+  const roster = [
+    { admissionNo: "2290", rollNo: "1", name: "Ritika Singh" },
+    { admissionNo: "2293", rollNo: "2", name: "Ritika Sharma" }
+  ];
+  const out = reconcile([{ index: 0, admNo: "2293", name: "Ritika Singh" }], roster);
+  assert.equal(out.decisions[0].status, "matched");
+  assert.equal(roster[out.decisions[0].rosterIndex].admissionNo, "2293");
+});
+
+test("a row that is not in the roster is left_school, not forced", () => {
+  const roster = [{ admissionNo: "2290", rollNo: "1", name: "Ritika Singh" }];
+  const out = reconcile([{ index: 0, admNo: "9911", name: "Sneha K." }], roster);
+  assert.equal(out.decisions[0].exception, "left_school");
+});
+
+test("the same student twice on the sheet is a duplicate", () => {
+  const roster = [{ admissionNo: "2290", rollNo: "1", name: "Ritika Singh" }];
+  const out = reconcile([
+    { index: 0, admNo: "2290", name: "Ritika Singh" },
+    { index: 1, admNo: "2290", name: "Ritika Singh" }
+  ], roster);
+  assert.equal(out.decisions[0].status, "matched");
+  assert.equal(out.decisions[1].exception, "duplicate");
+});
+
+test("roster rows nobody matched are reported", () => {
+  const roster = [
+    { admissionNo: "2290", rollNo: "1", name: "Ritika Singh" },
+    { admissionNo: "2293", rollNo: "2", name: "Ritika Sharma" }
+  ];
+  const out = reconcile([{ index: 0, admNo: "2290", name: "Ritika Singh" }], roster);
+  assert.equal(out.unmatchedRoster.length, 1);
+});
+
+test("a printed total that disagrees with the components is flagged", () => {
+  const row = { marks: { a: 2, b: 3, c: 1 }, printedTotals: { totalFA: 9, writtenTest: 10, total: 19 } };
+  const flags = checkArithmetic(row, comps);
+  assert.equal(flags[0].kind, "arithmetic_mismatch");
+  assert.equal(flags[0].componentsSum, 6);
+  assert.equal(flags[0].printed, 9);
+});
+
+test("a correct printed total is not flagged", () => {
+  const row = { marks: { a: 2, b: 3, c: 1 }, printedTotals: { totalFA: 6, writtenTest: 10, total: 16 } };
+  assert.equal(checkArithmetic(row, comps).length, 0);
+});
+
+test("a mark above its column maximum is a range failure", () => {
+  const row = { marks: { a: 7, b: 3, c: 1 }, absent: [], printedTotals: {} };
+  const flags = checkRanges(row, comps);
+  assert.equal(flags[0].kind, "range_fail");
+});
+
+test("a whole column with one value raises a copy warning, a varied column does not", () => {
+  const flat = Array.from({ length: 8 }, () => ({ marks: { a: 4 } }));
+  const varied = Array.from({ length: 8 }, (_, i) => ({ marks: { a: i % 5 } }));
+  assert.equal(checkCopyError(flat, "a").kind, "copy_error");
+  assert.equal(checkCopyError(varied, "a"), null);
+});
+
+test("a cell that already holds a different value is a change, not an overwrite", () => {
+  assert.equal(compareWithExisting(4, 5).status, "already_filled");
+  assert.equal(compareWithExisting(4, 4).status, "same");
+  assert.equal(compareWithExisting("", 4).status, "empty");
+});
+
+test("the contract rejects a response without a section", () => {
+  const bad = { header: { session: "2026-27", subject: "Mathematics" }, components: [], rows: [] };
+  const res = validateResponse(bad);
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.includes("section")));
+});
+
+test("the contract accepts a well-formed response", () => {
+  const good = {
+    header: { session: "2026-27", subject: "Mathematics", section: "8-B" },
+    components: [{ key: "a", header_text: "Conceptual Understanding", max_marks: 5 }],
+    rows: [{ adm_no: { value: "2241", confidence: 0.99 },
+      student_name: { value: "Faiz Rao", confidence: 0.9 },
+      marks: { a: { value: 4, confidence: 0.95, raw: "4", dash: false, blank: false } } }]
+  };
+  const res = validateResponse(good, ["a"]);
+  assert.equal(res.ok, true);
+});
+
+console.log(`\n${pass} passed, ${failures.length} failed`);
+if (failures.length) process.exit(1);

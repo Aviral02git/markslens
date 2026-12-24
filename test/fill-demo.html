@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fill demo</title>
+<style>
+  body { margin: 0; font: 13px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f9; }
+  .bar { padding: 10px 14px; background: #fff; border-bottom: 1px solid #d7dde5; }
+  .bar b { font-size: 14px; }
+  .bar span { color: #66748a; margin-left: 10px; }
+  iframe { width: 100%; height: calc(100vh - 46px); border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div class="bar"><b>Fill demo</b><span>decided marks written into the replica grid by the grid module, then left highlighted; the Save button is still the teacher's</span></div>
+<iframe id="frame" src="../replica/index.html?subject=Mathematics&section=8-B"></iframe>
+<script src="../extension/grid.js"></script>
+<script>
+const decisions = [
+  { admNo: "2241", componentLabel: "Conceptual Understanding", value: 4 },
+  { admNo: "2243", componentLabel: "Conceptual Understanding", value: 3 },
+  { admNo: "2248", componentLabel: "Conceptual Understanding", value: 5 },
+  { admNo: "2249", componentLabel: "Conceptual Understanding", value: 5 },
+  { admNo: "2253", componentLabel: "Conceptual Understanding", value: 2 },
+  { admNo: "2256", componentLabel: "Conceptual Understanding", value: 1 },
+  { admNo: "2258", componentLabel: "Conceptual Understanding", value: 4 },
+  { admNo: "2262", componentLabel: "Conceptual Understanding", value: 1 },
+  { admNo: "2264", componentLabel: "Conceptual Understanding", value: 5 },
+  { admNo: "2268", componentLabel: "Conceptual Understanding", value: 4 },
+  { admNo: "2272", componentLabel: "Conceptual Understanding", value: 2 },
+  { admNo: "2275", componentLabel: "Conceptual Understanding", value: 3 },
+  { admNo: "2278", componentLabel: "Conceptual Understanding", value: 2 },
+  { admNo: "2281", componentLabel: "Conceptual Understanding", value: 3 },
+  { admNo: "2284", componentLabel: "Conceptual Understanding", value: 4 }
+];
+const frame = document.getElementById("frame");
+frame.onload = () => {
+  setTimeout(() => {
+    const G = window.MarkslensGrid;
+    const grid = G.findGrid(frame.contentDocument);
+    const { writes } = G.writeMarks(grid, decisions);
+    const verified = G.verify(writes);
+    G.highlight(verified.filter((w) => w.ok));
+    document.querySelector(".bar span").textContent =
+      verified.filter((w) => w.ok).length + " cells written and read back, " +
+      verified.filter((w) => !w.ok).length + " failed. Nothing saved.";
+  }, 300);
+};
+</script>
+</body>
+</html>

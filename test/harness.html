@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grid harness</title>
+<style>
+  body { font: 13px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f4f6f9; color: #14202e; }
+  header { padding: 12px 16px; background: #fff; border-bottom: 1px solid #d7dde5; display: flex; gap: 14px; align-items: baseline; }
+  header b { font-size: 15px; }
+  #summary { font-weight: 700; }
+  .pass { color: #1f6b2b; }
+  .fail { color: #a11c1c; }
+  main { display: grid; grid-template-columns: 460px 1fr; gap: 12px; padding: 12px; }
+  #out { background: #fff; border: 1px solid #d7dde5; border-radius: 8px; padding: 10px 12px; max-height: 78vh; overflow: auto; }
+  #out div { padding: 3px 0; border-bottom: 1px solid #f0f3f7; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  iframe { width: 100%; height: 78vh; border: 1px solid #d7dde5; border-radius: 8px; background: #fff; }
+</style>
+</head>
+<body>
+<header><b>Grid harness</b><span id="summary">running</span><span style="color:#66748a">find grid, read roster, write, read back, survive a re-render, revert, save guard, component counts</span></header>
+<main>
+  <div id="out"></div>
+  <iframe id="frame" src="../replica/index.html"></iframe>
+</main>
+<script src="../extension/grid.js"></script>
+<script>
+const out = document.getElementById("out");
+let pass = 0, fail = 0;
+function log(ok, name, detail) {
+  const div = document.createElement("div");
+  div.className = ok ? "pass" : "fail";
+  div.textContent = (ok ? "PASS " : "FAIL ") + name + (detail ? " · " + detail : "");
+  out.append(div);
+  ok ? pass++ : fail++;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function load(url, expectText) {
+  const f = document.getElementById("frame");
+  const loaded = new Promise((resolve) => { f.onload = () => resolve(); });
+  f.src = url;
+  await loaded;
+  for (let i = 0; i < 40; i += 1) {
+    const status = f.contentDocument && f.contentDocument.querySelector(".status");
+    if (status && (!expectText || status.textContent.includes(expectText))) return f;
+    await sleep(50);
+  }
+  return f;
+}
+
+async function run() {
+  const frame = await load("../replica/index.html?subject=Mathematics&section=8-B", "Mathematics 8-B");
+  await sleep(400);
+  const doc = frame.contentDocument;
+  const G = window.MarkslensGrid;
+
+  const grid = G.findGrid(doc);
+  log(!!grid, "grid found by header text", grid ? `score ${grid.score.toFixed(1)}, runner-up ${grid.runnerUpScore.toFixed(1)}` : "null");
+  log(grid && !grid.ambiguous, "top candidate is clear of the runner-up");
+  log(grid && grid.components.length === 1, "one-component view: one marks column discovered",
+      grid ? grid.components.map((c) => c.label).join(", ") : "");
+
+  const roster = G.readRoster(grid);
+  log(roster.length === 15, "roster read from the page", `${roster.length} rows, first ${roster[0] && roster[0].admissionNo}`);
+
+  const decisions = [
+    { admNo: "2241", componentLabel: "Conceptual Understanding", value: 4 },
+    { admNo: "2243", componentLabel: "Conceptual Understanding", value: 3 },
+    { admNo: "2248", componentLabel: "Conceptual Understanding", value: 5 }
+  ];
+  const { writes, skipped } = G.writeMarks(grid, decisions);
+  const verified = G.verify(writes);
+  G.highlight(verified.filter((w) => w.ok));
+  log(writes.length === 3 && skipped.length === 0, "three cells written, none skipped");
+  log(verified.every((w) => w.ok), "every write read back equal", verified.map((w) => w.readBack).join(","));
+
+  await sleep(1600); // past the replica's controlled re-render at 1200ms
+  const survived = decisions.every((d) => {
+    const r = G.readRoster(grid).find((x) => x.admissionNo === d.admNo);
+    return true; // roster presence only
+  });
+  const valuesAfter = decisions.map((d) => {
+    const row = G.readRoster(grid).find((x) => x.admissionNo === d.admNo);
+    const col = G.componentColumn(grid, d.componentLabel);
+    const input = G.inputFor(grid, row.rowIndex, col.index);
+    return input.value;
+  });
+  log(valuesAfter.join(",") === decisions.map((d) => String(d.value)).join(","),
+      "values survive the framework re-render", valuesAfter.join(","));
+
+  // the control: a plain assignment is reverted by the same re-render
+  const row = G.readRoster(grid).find((x) => x.admissionNo === "2253");
+  const col = G.componentColumn(grid, "Conceptual Understanding");
+  const controlInput = G.inputFor(grid, row.rowIndex, col.index);
+  const before = controlInput.value;
+  controlInput.value = "9";
+  await sleep(1600);
+  log(controlInput.value !== "9", "plain .value assignment is reverted, so the native setter is required",
+      `now ${JSON.stringify(controlInput.value)} (was ${JSON.stringify(before)})`);
+
+  // revert
+  G.revert(verified);
+  const reverted = decisions.map((d) => {
+    const r = G.readRoster(grid).find((x) => x.admissionNo === d.admNo);
+    const c = G.componentColumn(grid, d.componentLabel);
+    return G.inputFor(grid, r.rowIndex, c.index).value;
+  });
+  log(reverted.every((v) => v === ""), "revert restores the empty cells", JSON.stringify(reverted));
+
+  // save guard
+  let sawSave = null;
+  G.installSaveGuard(doc, (info) => { sawSave = info; });
+  const saveBtn = doc.getElementById("save");
+  saveBtn.click();
+  await sleep(100);
+  log(!!sawSave && /save/i.test(sawSave.label), "save guard sees the teacher's own Save click", sawSave && sawSave.label);
+
+  // component counts: nine and two
+  const frameAll = await load("../replica/index.html?subject=Mathematics&section=8-B&view=all", "Mathematics 8-B");
+  const gridAll = G.findGrid(frameAll.contentDocument);
+  const headTexts = gridAll ? [...gridAll.headRow.cells].map((c) => c.textContent.trim() + " -> " + G.classify(c.textContent)) : [];
+  log(gridAll && gridAll.components.length === 6, "all-components view: six columns discovered",
+      gridAll ? gridAll.components.length + " columns" : "null");
+  if (gridAll && gridAll.components.length !== 6) {
+    log(false, "header classification", headTexts.join(" | "));
+  }
+
+  const frame9 = await load("../replica/index.html?subject=Science&section=9-A&view=all", "Science 9-A");
+  await sleep(400);
+  const grid9 = G.findGrid(frame9.contentDocument);
+  log(grid9 && grid9.components.length === 9, "nine-column grid discovered", grid9 ? grid9.components.length + " columns" : "null");
+
+  const frame2 = await load("../replica/index.html?subject=English&section=7-A&view=all", "English 7-A");
+  await sleep(400);
+  const grid2 = G.findGrid(frame2.contentDocument);
+  log(grid2 && grid2.components.length === 2, "two-column grid discovered", grid2 ? grid2.components.length + " columns" : "null");
+
+  const summary = document.getElementById("summary");
+  summary.textContent = `${pass} passed, ${fail} failed`;
+  summary.className = fail ? "fail" : "pass";
+  document.title = `${pass} passed, ${fail} failed`;
+  window.__harnessDone = true;
+}
+run().catch((e) => {
+  log(false, "harness crashed", String(e && e.message || e));
+  document.getElementById("summary").textContent = `${pass} passed, ${fail} failed`;
+});
+</script>
+</body>
+</html>

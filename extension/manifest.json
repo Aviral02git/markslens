@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Marks capture (demo)",
+  "version": "0.1.0",
+  "description": "Reads the roster from the open marks grid, writes decided marks, and never presses Save.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["grid.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

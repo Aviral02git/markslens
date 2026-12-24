@@ -224,6 +224,14 @@ def build(sheet_id, seed, n_rows, comps, max_marks, ink, subject, section,
     style = {"ink": ink}
     style.update(style_extra or {})
     rows = make_rows(rng, n_rows, comps, max_marks, style)
+    if style.get("flat_column"):
+        for row in rows:
+            key = style["flat_column"]
+            row["marks"][key] = style.get("flat_value", 4)
+            if key in row["absent"]:
+                row["absent"].remove(key)
+            if key in row["blank"]:
+                row["blank"].remove(key)
     written_test_max = 20
     for row in rows:
         vals = [row["marks"][k] for k, _ in comps if row["marks"].get(k) is not None]
@@ -278,6 +286,8 @@ def main():
                       {"same_first_name": True}))
     made.append(build("sheet-12", 22, 14, COMPONENTS_6, 5, "pencil", "Mathematics", "8-C",
                       {"blur": True, "tilt": 0.5}, wrong_totals=1))
+    made.append(build("sheet-13", 23, 13, COMPONENTS_6, 5, "pen", "Mathematics", "8-A",
+                      {"flat_column": "unit_conversion", "flat_value": 4}))
     print(f"generated {len(made)} sheets")
     for s in made:
         print(" ", s["sheetId"], s["header"]["subject"], s["header"]["section"],
