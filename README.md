@@ -75,6 +75,26 @@ python3 -m http.server 8099    # then open app/index.html, app/map.html, replica
 - Extension: load extension/ unpacked, allow it on the replica's origin.
 - Model keys are not in the repo and are not needed yet: the readers are stubs (see Benchmark).
 
+## Readers, keys and the privacy line
+
+Two readers, two providers, one contract. Reader A is Gemini through Google AI Studio's free tier; reader B is a free vision model through OpenRouter. The Anthropic and OpenAI paths stay in the code, unused, so a paid reader can be added without rework if the free pair is not accurate enough.
+
+```
+GEMINI_API_KEY=...            # reader A, Google AI Studio free tier
+OPENROUTER_API_KEY=...        # reader B, free vision model
+GEMINI_MODEL=...              # optional, defaults in src/readers/gemini.js
+OPENROUTER_MODEL=...          # optional, defaults in src/readers/openrouter.js
+READER_REQUEST_BUDGET=40      # requests allowed per run
+READER_TIMEOUT_MS=60000
+READER_RETRIES=2
+```
+
+Keys live in the vault, never in this repo. Each cell records which reader produced which value and which model version answered, and the benchmark report names the actual models rather than the ones we asked for.
+
+**Free tiers may train on what they are sent, so only synthetic sheets ever go to them: never a real school sheet, on any tier, free or paid.** That is a rule about the product, not a limitation of the free plan. A school's own deployment points the same code at a paid, non-training endpoint.
+
+Free-tier behaviour is handled in `src/readers/http.js`: a request budget per run, a timeout per request, retry with backoff honouring `Retry-After`. If a reader fails or is throttled, the run records the failure with the model name and every cell that reader owed becomes an exception for the teacher. It never becomes a blank or a guess.
+
 ## Benchmark
 
 Numbers are ours, measured on our own synthetic sheets. Method in docs/06.

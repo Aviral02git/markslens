@@ -42,8 +42,9 @@ The event rules were read on 24 Dec 2026 and are quoted here as published. Where
 ## README disclosure
 
 ```
-Built during the Dumroo Hackathon window, 27-28 Dec 2026. All product code was written inside the window.
-This documentation set was written before the window and is disclosed as such.
+Submitted to the Dumroo Hackathon, 27-28 Dec 2026.
+Product code in this repo was written on 24 Dec 2026, before the window, and is disclosed as such here and in BUILD-LOG.md, which is dated line by line.
+This documentation set was also written before the window and is disclosed as such.
 AI use: two vision models read each sheet; a human decides every disagreement and every exception; code written with an assistant.
 The ERP grid in the demo is a replica we built, labelled on screen. No login to any school system.
 All sheets, rosters and names are synthetic. No real student data appears anywhere.
@@ -51,3 +52,12 @@ Benchmark numbers are ours, measured on our own synthetic sheets, not vendor ben
 ```
 
 > **Stricter reading.** The rules do not yet say how pre-window work must be disclosed, so we disclose the documentation itself, keep every artefact dated, and list anything that came from before the window in the README. If the organizers publish a different requirement at kickoff, it replaces this section and the README says which version applied.
+
+## Free tiers and what may be sent to them
+
+The readers run on free tiers while the product is being proven: Gemini through Google AI Studio, and a free vision model through OpenRouter. Free tiers commonly use submitted content to improve their models.
+
+- Only synthetic sheets go to a free tier. Never a real school sheet, never a real student name, on any tier, free or paid.
+- The demo set is synthetic for the same reason, and it is labelled on screen.
+- A school's own deployment points the same code at an endpoint that does not train on its data; the code takes the model and the endpoint from configuration so that swap is a setting, not a rewrite.
+- Every reader response records the provider and the model version that answered, so the benchmark report can name what actually read the sheet.

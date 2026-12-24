@@ -6,7 +6,8 @@
   "description": "Photo to ERP marks grid, with two readers, reconciliation, validation and a human on every exception.",
   "scripts": {
     "generate": "python3 eval/generate.py",
-    "test": "node test/run.js",
-    "bench": "node eval/bench.js"
+    "test": "node test/run.js && node test/readers.test.js",
+    "bench": "node eval/bench.js",
+    "bench:live": "node eval/bench-live.js"
   }
 }

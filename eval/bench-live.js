@@ -1,0 +1,113 @@
+// Live benchmark: the same synthetic set, through the two real readers.
+//
+// This script has never made a live call. It refuses to run without both keys,
+// and when the keys arrive it writes eval/results/bench-live.json with the model
+// that actually answered each sheet, per-cell provenance, and every failure.
+//
+// A reader that fails mid-run does not quietly lower the score: its cells are
+// recorded as exceptions, which is what the teacher would see.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { compareCell } from "../src/agree.js";
+import { validateResponse } from "../src/contract.js";
+import { readBoth, readerConfig, readersAvailable, readerFailureExceptions, Budget } from "../src/readers/index.js";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const SHEETS = path.join(ROOT, "eval", "sheets");
+const TRUTH = path.join(ROOT, "eval", "truth");
+const OUT = path.join(ROOT, "eval", "results", "bench-live.json");
+
+const config = readerConfig();
+const available = readersAvailable(config);
+if (!available.both) {
+  console.error("Both reader keys are needed for a live run.");
+  console.error("  reader A: GEMINI_API_KEY (Google AI Studio, free tier)");
+  console.error("  reader B: OPENROUTER_API_KEY (free vision model)");
+  console.error("Nothing was called. The stub benchmark is still the only measured set.");
+  process.exit(2);
+}
+
+const budget = new Budget(config.requestBudget);
+const sheets = fs.readdirSync(SHEETS).filter((f) => /\.png$/i.test(f)).sort();
+const perSheet = [];
+
+for (const file of sheets) {
+  const id = path.basename(file, ".png");
+  const truth = JSON.parse(fs.readFileSync(path.join(TRUTH, id + ".json"), "utf8"));
+  const imageBase64 = fs.readFileSync(path.join(SHEETS, file)).toString("base64");
+  const runs = await readBoth({ imageBase64, mimeType: "image/png", config, budget });
+
+  const entry = {
+    sheet: id,
+    provenance: runs.provenance,
+    budget: runs.budget,
+    validation: {},
+    cells: [],
+    exceptions: readerFailureExceptions(truth, runs)
+  };
+
+  for (const reader of ["a", "b"]) {
+    const run = runs[reader];
+    if (run.status !== "ok") { entry.validation[reader] = { ok: false, errors: [run.error] }; continue; }
+    const check = validateResponse(run.response, truth.components.map((c) => c.key));
+    entry.validation[reader] = { ok: check.ok, errors: check.errors, warnings: check.warnings };
+  }
+
+  if (runs.a.status === "ok" && runs.b.status === "ok") {
+    const rowsA = new Map(runs.a.response.rows.map((r) => [String((r.adm_no || {}).value || ""), r]));
+    const rowsB = new Map(runs.b.response.rows.map((r) => [String((r.adm_no || {}).value || ""), r]));
+    for (const row of truth.rows) {
+      const key = String(row.admNo);
+      const a = rowsA.get(key);
+      const b = rowsB.get(key);
+      for (const comp of truth.components) {
+        const cellA = a && a.marks ? a.marks[comp.key] : null;
+        const cellB = b && b.marks ? b.marks[comp.key] : null;
+        const verdict = cellA && cellB ? compareCell(cellA, cellB, comp.max) : { status: "missing" };
+        const truthValue = row.marks[comp.key];
+        entry.cells.push({
+          admNo: key, component: comp.key, truth: truthValue,
+          a: cellA ? cellA.value : null, b: cellB ? cellB.value : null,
+          status: verdict.status, agreed_value: verdict.value == null ? null : verdict.value,
+          a_correct: cellA ? cellA.value === truthValue : false,
+          b_correct: cellB ? cellB.value === truthValue : false,
+          provenance: { a: runs.a.model, b: runs.b.model }
+        });
+      }
+    }
+  }
+
+  perSheet.push(entry);
+  console.log(id, "a:", runs.a.status, "b:", runs.b.status, "cells:", entry.cells.length, "exceptions:", entry.exceptions.length);
+  if (budget.left === 0) { console.error("Request budget exhausted; stopping before the set is complete."); break; }
+}
+
+const cells = perSheet.flatMap((s) => s.cells);
+const pct = (n, d) => (d ? Number((n / d).toFixed(3)) : 0);
+const summary = {
+  measured_at: new Date().toISOString(),
+  live: true,
+  models: perSheet.flatMap((s) => s.provenance).reduce((acc, p) => {
+    const key = p.reader + ":" + p.model;
+    acc[key] = acc[key] || { reader: p.reader, provider: p.provider, model: p.model, sheets: 0, failures: 0 };
+    acc[key].sheets += 1;
+    if (p.status !== "ok") acc[key].failures += 1;
+    return acc;
+  }, {}),
+  sheets: perSheet.length,
+  cells: cells.length,
+  a_exact: pct(cells.filter((c) => c.a_correct).length, cells.length),
+  b_exact: pct(cells.filter((c) => c.b_correct).length, cells.length),
+  agreement_rate: pct(cells.filter((c) => c.status === "agreed").length, cells.length),
+  disagreement_rate: pct(cells.filter((c) => c.status === "disagree").length, cells.length),
+  common_mode_errors: cells.filter((c) => c.status === "agreed" && !c.a_correct).length,
+  reader_failure_exceptions: perSheet.reduce((n, s) => n + s.exceptions.length, 0),
+  budget_used: budget.used
+};
+
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, JSON.stringify({ summary, perSheet }, null, 2));
+console.log("\nWrote", path.relative(ROOT, OUT));
+console.log(JSON.stringify(summary, null, 2));
