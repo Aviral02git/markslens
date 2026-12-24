@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marks capture · confirm</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">Marks capture <span>confirm screen</span></div>
+  <div class="controls">
+    <label>Sheet <select id="sheet"></select></label>
+    <label>Grid <select id="grid">
+      <option value="Mathematics|8-B">Mathematics 8-B</option>
+      <option value="Mathematics|8-A">Mathematics 8-A</option>
+      <option value="English|7-A">English 7-A</option>
+      <option value="Science|9-A">Science 9-A</option>
+    </select></label>
+    <button id="run" class="primary" type="button">Run both readers</button>
+    <span id="mode" class="pill">stub readers, no model keys</span>
+  </div>
+</header>
+
+<main>
+  <section class="col sheet-col">
+    <h2>Sheet</h2>
+    <img id="sheet-img" alt="synthetic marks sheet" />
+    <div id="sheet-meta" class="meta"></div>
+    <div class="legend">
+      <span><b>A</b> <span id="reader-a">reader A</span></span>
+      <span><b>B</b> <span id="reader-b">reader B</span></span>
+    </div>
+  </section>
+
+  <section class="col review-col">
+    <div class="review-head">
+      <h2>Decisions</h2>
+      <span id="counter" class="counter">-</span>
+    </div>
+    <div id="review" class="review"></div>
+    <div class="fill-bar">
+      <button id="fill" class="primary" type="button" disabled>Fill the grid</button>
+      <button id="revert" type="button" disabled>Revert</button>
+      <button id="export" type="button">Export MarksList</button>
+      <span id="fill-status" class="status"></span>
+    </div>
+  </section>
+
+  <section class="col grid-col">
+    <h2>Grid</h2>
+    <iframe id="frame" src="../replica/index.html"></iframe>
+  </section>
+</main>
+<script src="../extension/grid.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
