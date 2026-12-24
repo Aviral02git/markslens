@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unfamiliar ERP · marks entry</title>
+<style>
+  body { margin:0; font:12px/1.4 Arial, sans-serif; background:#eef1f4; }
+  .bar { background:#2c4a7c; color:#fff; padding:8px 12px; font-weight:700; }
+  .wrap { padding:10px 12px; }
+  table { border-collapse:collapse; background:#fff; width:100%; }
+  th, td { border:1px solid #b9c2cc; padding:3px 5px; text-align:center; }
+  th { background:#dfe6ee; font-size:11px; }
+  td.name { text-align:left; }
+  input { width:52px; padding:2px 3px; border:1px solid #b9c2cc; text-align:center; font:inherit; }
+  select { font:inherit; }
+</style>
+</head>
+<body>
+<div class="bar">Vidya Sagar Public School &middot; Assessment Entry 2026-27</div>
+<div class="wrap">
+  <p>Class 8-C &middot; Mathematics &middot; FA-2</p>
+  <table id="t">
+    <thead>
+      <tr>
+        <th>Sr.No</th><th>Unique ID</th><th>Pupil</th>
+        <th>FA-I</th><th>FA-II</th><th>FA-III</th><th>FA-IV</th><th>FA-V</th><th>FA-VI</th>
+        <th>FA Sum</th><th>Paper</th><th>Final</th>
+      </tr>
+    </thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+<script>
+  const rows = [
+    ["31845", "Kavya Nair"], ["31846", "Rehan Qureshi"], ["31847", "Ishita Bose"],
+    ["31848", "Manav Shetty"], ["31849", "Tara Iyer"], ["31850", "Nikhil Rane"],
+    ["31851", "Sara Khan"], ["31852", "Dev Patel"], ["31853", "Anaya Ghosh"],
+    ["31854", "Kabir Menon"], ["31855", "Meera Joshi"], ["31856", "Arjun Bhatt"]
+  ];
+  const body = document.getElementById("body");
+  rows.forEach(([id, name], i) => {
+    const tr = document.createElement("tr");
+    const marks = [4, 3, 5, 4, 2, 4].map((v) => `<td><input value="${v}"></td>`).join("");
+    tr.innerHTML = `<td>${i + 1}</td><td>${id}</td><td class="name">${name}</td>${marks}`
+      + `<td><input value="22"></td><td><input value="17"></td><td><input value="39"></td>`;
+    body.appendChild(tr);
+  });
+</script>
+</body>
+</html>

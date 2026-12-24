@@ -100,6 +100,80 @@
     };
   }
 
+  // ---- one-time column mapping for an ERP whose headers we do not recognise ----
+
+  // The header labels of the most grid-like table, whether or not anything was
+  // recognised. Used to build the mapping screen.
+  function rawGrid(doc) {
+    const scored = [...doc.querySelectorAll("table")].map((table) => {
+      const rows = headerRows(table);
+      if (!rows.length) return null;
+      const headRow = rows[rows.length - 1];
+      const cells = [...headRow.cells];
+      const labels = cells.map((c) => String(c.textContent).replace(/\s+/g, " ").trim());
+      const known = labels.filter((l) => { const f = classify(l); return f && f !== "component"; }).length;
+      return { table, headRow, cells, labels, score: known * 2 + labels.length * 0.1 };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    if (!scored.length) return null;
+    const best = scored[0];
+    return { ...best, signature: best.labels.map(norm).join("|") + "#" + best.labels.length };
+  }
+
+  // A guess for the mapping screen: sample the column values rather than trust
+  // the header, so an unfamiliar label still lands on a sensible role.
+  function suggestMapping(raw) {
+    const rows = [...raw.table.rows];
+    const start = rows.indexOf(raw.headRow) + 1;
+    const body = rows.slice(start, start + 12).filter((r) => r.cells.length);
+    const out = {};
+    raw.labels.forEach((label, index) => {
+      const field = classify(label);
+      if (field && field !== "component") { out[index] = field; return; }
+      // a short header that looks like a component code (FA-I, Unit 3, Task-2)
+      // is a marks column even though the vocabulary does not know it
+      if (/^(fa|formative|unit|test|task|activity|project|skill|app|prac|quiz)[- .]?[ivxlc0-9]+$/i.test(label.replace(/\s+/g, " ").trim())) {
+        out[index] = "component";
+        return;
+      }
+      const values = body.map((r) => cellText(r, index)).filter(Boolean);
+      if (!values.length) return;
+      const numeric = values.filter((v) => /^\d+(\.\d+)?$/.test(v));
+      const unique = new Set(values).size === values.length;
+      const maxLen = Math.max(...numeric.map((v) => v.length), 0);
+      if (numeric.length === values.length) {
+        if (unique && maxLen >= 3) out[index] = "admission";
+        else if (unique && maxLen <= 2) out[index] = "roll";
+        else out[index] = "component";
+      } else if (values.every((v) => /^[A-Za-z][A-Za-z .'-]+$/.test(v)) && unique) {
+        out[index] = "name";
+      }
+    });
+    return out;
+  }
+
+  // mapping: {columnIndex: field} where field is one of FIELDS or "component"
+  function applyMapping(raw, mapping, labels) {
+    const map = {};
+    const components = [];
+    raw.labels.forEach((label, index) => {
+      const field = mapping[index];
+      if (!field) return;
+      if (field === "component") {
+        components.push({ label: (labels && labels[index]) || label, index });
+      } else if (map[field] === undefined) {
+        map[field] = index;
+      }
+    });
+    const identity = map.admission !== undefined || map.roll !== undefined || map.name !== undefined;
+    const marksish = components.length > 0 || map.marks !== undefined;
+    if (!identity || !marksish) return null;
+    return {
+      table: raw.table, headRow: raw.headRow, map, components,
+      score: Object.keys(map).length + components.length * 1.5,
+      signature: raw.signature, columnCount: raw.labels.length, mapped: true
+    };
+  }
+
   function cellText(row, index) {
     const cell = row.cells[index];
     return cell ? String(cell.textContent || "").trim() : "";
@@ -209,7 +283,8 @@
   }
 
   const api = {
-    SYNONYMS, norm, classify, findGrid, readRoster, writeMarks, verify,
+    SYNONYMS, norm, classify, findGrid, rawGrid, suggestMapping, applyMapping,
+    readRoster, writeMarks, verify,
     highlight, revert, installSaveGuard, setCellValue, componentColumn, inputFor
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
