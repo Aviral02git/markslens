@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compareCell } from "../src/agree.js";
 import { validateResponse } from "../src/contract.js";
-import { readBoth, readerConfig, readersAvailable, readerFailureExceptions, Budget } from "../src/readers/index.js";
+import { readSheetWithTieBreak, readerConfig, readersAvailable, readerFailureExceptions, Budget } from "../src/readers/index.js";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SHEETS = path.join(ROOT, "eval", "sheets");
@@ -25,6 +25,7 @@ if (!available.both) {
   console.error("Both reader keys are needed for a live run.");
   console.error("  reader A: GEMINI_API_KEY (Google AI Studio, free tier)");
   console.error("  reader B: OPENROUTER_API_KEY (free vision model)");
+  console.error("  reader C: MISTRAL_API_KEY (optional, Pixtral tie-breaker)");
   console.error("Nothing was called. The stub benchmark is still the only measured set.");
   process.exit(2);
 }
@@ -37,7 +38,7 @@ for (const file of sheets) {
   const id = path.basename(file, ".png");
   const truth = JSON.parse(fs.readFileSync(path.join(TRUTH, id + ".json"), "utf8"));
   const imageBase64 = fs.readFileSync(path.join(SHEETS, file)).toString("base64");
-  const runs = await readBoth({ imageBase64, mimeType: "image/png", config, budget });
+  const runs = await readSheetWithTieBreak({ imageBase64, mimeType: "image/png", config, budget });
 
   const entry = {
     sheet: id,
@@ -45,7 +46,13 @@ for (const file of sheets) {
     budget: runs.budget,
     validation: {},
     cells: [],
-    exceptions: readerFailureExceptions(truth, runs)
+    exceptions: readerFailureExceptions(truth, runs),
+    tieBreak: {
+      asked: runs.tieBreak.asked,
+      model: runs.tieBreak.model,
+      resolved: runs.tieBreak.resolved.map((r) => ({ admNo: r.admNo, component: r.component, value: r.value, agrees_with: r.agrees_with })),
+      unresolved: runs.tieBreak.unresolved.map((u) => ({ admNo: u.admNo, component: u.component, third: u.third, third_status: u.third_status }))
+    }
   };
 
   for (const reader of ["a", "b"]) {
@@ -80,7 +87,9 @@ for (const file of sheets) {
   }
 
   perSheet.push(entry);
-  console.log(id, "a:", runs.a.status, "b:", runs.b.status, "cells:", entry.cells.length, "exceptions:", entry.exceptions.length);
+  console.log(id, "a:", runs.a.status, "b:", runs.b.status, "c:", runs.c ? runs.c.status : "not asked",
+    "cells:", entry.cells.length, "exceptions:", entry.exceptions.length,
+    "settled by third reader:", entry.tieBreak.resolved.length);
   if (budget.left === 0) { console.error("Request budget exhausted; stopping before the set is complete."); break; }
 }
 
@@ -104,6 +113,9 @@ const summary = {
   disagreement_rate: pct(cells.filter((c) => c.status === "disagree").length, cells.length),
   common_mode_errors: cells.filter((c) => c.status === "agreed" && !c.a_correct).length,
   reader_failure_exceptions: perSheet.reduce((n, s) => n + s.exceptions.length, 0),
+  tie_break_asked_on_sheets: perSheet.filter((s) => s.tieBreak.asked).length,
+  tie_break_resolved_cells: perSheet.reduce((n, s) => n + s.tieBreak.resolved.length, 0),
+  tie_break_still_exceptions: perSheet.reduce((n, s) => n + s.tieBreak.unresolved.length, 0),
   budget_used: budget.used
 };
 

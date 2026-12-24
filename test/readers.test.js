@@ -6,7 +6,8 @@ import assert from "node:assert/strict";
 import { postJson, Budget } from "../src/readers/http.js";
 import { readWithGemini } from "../src/readers/gemini.js";
 import { readWithOpenRouter } from "../src/readers/openrouter.js";
-import { readBoth, readerConfig, readerFailureExceptions, readersAvailable } from "../src/readers/index.js";
+import { readWithMistral } from "../src/readers/mistral.js";
+import { readBoth, readerConfig, readerFailureExceptions, readersAvailable, joinSheets, tieBreak, readSheetWithTieBreak } from "../src/readers/index.js";
 
 let pass = 0;
 const failures = [];
@@ -122,7 +123,7 @@ await test("a prose answer is a failed read, not an empty sheet", async () => {
 
 await test("one missing key fails only that reader, and its cells become exceptions", async () => {
   const config = readerConfig({ GEMINI_API_KEY: "k" });
-  assert.deepEqual(readersAvailable(config), { a: true, b: false, both: false });
+  assert.deepEqual(readersAvailable(config), { a: true, b: false, c: false, both: false });
   const fetchImpl = async () => jsonResponse({
     modelVersion: "gemini-flash-latest-002",
     candidates: [{ content: { parts: [{ text: JSON.stringify(sheetJson) }] } }]
@@ -143,6 +144,78 @@ await test("no keys at all means two failed readers and no invented values", asy
   assert.equal(runs.b.status, "failed");
   assert.equal(runs.a.response, undefined);
   assert.equal(runs.budget.used, 0);
+});
+
+const sheetOf = (rows) => ({ components: [{ key: "c1", max_marks: 5 }], rows });
+const cellRow = (adm, value, confidence = 0.97) => ({ adm_no: { value: adm }, marks: { c1: { value, confidence } } });
+
+await test("mistral is parsed like the other two, with its own model recorded", async () => {
+  const fetchImpl = async () => jsonResponse({
+    model: "pixtral-12b-2409",
+    choices: [{ message: { content: "```json\n" + JSON.stringify(sheetJson) + "\n```" } }],
+    usage: { prompt_tokens: 800, completion_tokens: 200 }
+  });
+  const run = await readWithMistral({ apiKey: "k", imageBase64: "AAAA", prompt: "p", fetchImpl, sleep: noSleep });
+  assert.equal(run.status, "ok");
+  assert.equal(run.reader, "C");
+  assert.equal(run.model, "pixtral-12b-2409");
+  assert.equal(run.response.rows[0].marks.c1.value, 4);
+});
+
+await test("a third reading that matches one reader settles the cell, and says so", async () => {
+  const pairs = joinSheets(sheetOf([cellRow("2241", 4), cellRow("2243", 3)]), sheetOf([cellRow("2241", 1), cellRow("2243", 3)]));
+  assert.equal(pairs.filter((p) => p.verdict.status === "disagree").length, 1);
+  const disagreed = pairs.filter((p) => p.verdict.status === "disagree");
+  const runC = { status: "ok", model: "pixtral-12b-2409", response: sheetOf([cellRow("2241", 4, 0.95)]) };
+  const tie = tieBreak(disagreed, runC);
+  assert.equal(tie.resolved.length, 1);
+  assert.equal(tie.resolved[0].value, 4);
+  assert.equal(tie.resolved[0].agrees_with, "A");
+  assert.equal(tie.resolved[0].source, "third_reader");
+  assert.equal(tie.resolved[0].model, "pixtral-12b-2409");
+  assert.equal(tie.unresolved.length, 0);
+});
+
+await test("a third reading that matches neither leaves the cell as an exception", async () => {
+  const disagreed = [{ admNo: "2241", component: "c1", a: 4, b: 1 }];
+  const runC = { status: "ok", model: "pixtral", response: sheetOf([cellRow("2241", 2, 0.99)]) };
+  const tie = tieBreak(disagreed, runC);
+  assert.equal(tie.resolved.length, 0);
+  assert.equal(tie.unresolved.length, 1);
+  assert.equal(tie.unresolved[0].third, 2);
+});
+
+await test("a third reading with low confidence settles nothing", async () => {
+  const disagreed = [{ admNo: "2241", component: "c1", a: 4, b: 1 }];
+  const runC = { status: "ok", model: "pixtral", response: sheetOf([cellRow("2241", 4, 0.55)]) };
+  const tie = tieBreak(disagreed, runC);
+  assert.equal(tie.resolved.length, 0);
+  assert.equal(tie.unresolved[0].third_confidence, 0.55);
+});
+
+await test("a throttled third reader leaves every disagreement as an exception", async () => {
+  const disagreed = [{ admNo: "2241", component: "c1", a: 4, b: 1 }, { admNo: "2243", component: "c1", a: 2, b: 5 }];
+  const tie = tieBreak(disagreed, { status: "failed", error: "HTTP 429" });
+  assert.equal(tie.resolved.length, 0);
+  assert.equal(tie.unresolved.length, 2);
+  assert.equal(tie.unresolved.every((u) => u.third_status === "failed"), true);
+});
+
+await test("the third reader is not called when the first two agree", async () => {
+  const config = readerConfig({ GEMINI_API_KEY: "k", OPENROUTER_API_KEY: "k", MISTRAL_API_KEY: "k" });
+  const labels = [];
+  const fetchImpl = async (url) => {
+    labels.push(url);
+    if (url.includes("generativelanguage")) return jsonResponse({ modelVersion: "gemini-x", candidates: [{ content: { parts: [{ text: JSON.stringify(sheetJson) }] } }] });
+    if (url.includes("openrouter")) return jsonResponse({ model: "vl-free", choices: [{ message: { content: JSON.stringify(sheetJson) } }] });
+    return jsonResponse({ model: "pixtral", choices: [{ message: { content: JSON.stringify(sheetJson) } }] });
+  };
+  const runs = await readSheetWithTieBreak({ imageBase64: "AAAA", config, fetchImpl, sleep: noSleep });
+  assert.equal(runs.a.status, "ok");
+  assert.equal(runs.b.status, "ok");
+  assert.equal(runs.c, null);
+  assert.equal(labels.some((u) => u.includes("mistral")), false);
+  assert.equal(runs.tieBreak.asked, false);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

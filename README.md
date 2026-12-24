@@ -77,13 +77,17 @@ python3 -m http.server 8099    # then open app/index.html, app/map.html, replica
 
 ## Readers, keys and the privacy line
 
-Two readers, two providers, one contract. Reader A is Gemini through Google AI Studio's free tier; reader B is a free vision model through OpenRouter. The Anthropic and OpenAI paths stay in the code, unused, so a paid reader can be added without rework if the free pair is not accurate enough.
+Two readers decide, a third only settles ties. Reader A is Gemini through Google AI Studio's free tier; reader B is a free vision model through OpenRouter; reader C is Pixtral on Mistral's free tier, optional and asked once per sheet, only when A and B disagreed somewhere. C settles a cell only when its reading matches exactly one of the two with real confidence, and the cell records that it was settled by a third reading and by which model. If C is missing, throttled or unsure, the cell stays an exception. The Anthropic and OpenAI paths stay in the code, unused, so a paid reader can be added without rework if the free set is not accurate enough.
+
+Grok is not in the set, and the reason is factual rather than a judgement: xAI has no free tier for it, Grok needs prepaid credits, and prepaid credits are not purchasable with an Indian payment card. A reader that cannot be funded cannot be part of a free-tier build.
 
 ```
 GEMINI_API_KEY=...            # reader A, Google AI Studio free tier
 OPENROUTER_API_KEY=...        # reader B, free vision model
 GEMINI_MODEL=...              # optional, defaults in src/readers/gemini.js
 OPENROUTER_MODEL=...          # optional, defaults in src/readers/openrouter.js
+MISTRAL_API_KEY=...           # reader C, optional tie-breaker
+MISTRAL_MODEL=...             # optional, defaults in src/readers/mistral.js
 READER_REQUEST_BUDGET=40      # requests allowed per run
 READER_TIMEOUT_MS=60000
 READER_RETRIES=2

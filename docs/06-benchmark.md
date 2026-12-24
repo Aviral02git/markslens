@@ -99,6 +99,8 @@ Each sheet is generated to the paper layout: header block with session, subject,
 `eval/bench-live.js` runs the same synthetic set through the two real readers and writes `eval/results/bench-live.json`: the model that answered each sheet, per-cell values from each reader, the agreement verdict, and every reader failure.
 
 - Reader A: Gemini via Google AI Studio, free tier. Reader B: a free vision model via OpenRouter. Model names are configuration; the response's own model version is what gets recorded.
+- Reader C: Pixtral on Mistral's free tier, optional. It is asked once per sheet and only when A and B disagreed somewhere. It settles a cell only when its reading matches exactly one of the two and clears the confidence floor; the cell records `source: third_reader` and the model. Otherwise the cell stays an exception. C is never a majority vote and never a silent pick.
+- Grok is not used: xAI has no free tier for it, Grok needs prepaid credits, and prepaid credits are not purchasable with an Indian payment card. Recorded here so the answer is a fact, not an opinion.
 - One request budget per run (`READER_REQUEST_BUDGET`, default 40), a timeout per request, and retry with backoff honouring `Retry-After`.
 - A reader that fails or is throttled is recorded as failed, and every cell it owed becomes an exception for the teacher. Those cells are counted separately as `reader_failure_exceptions`, never folded into accuracy as if the reader had answered.
 - Until this has run with keys, the stub numbers in the README are the only measured set, and they say so. The live script refuses to run without both keys.

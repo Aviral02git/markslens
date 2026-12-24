@@ -7,7 +7,9 @@
 import { Budget, HTTP_DEFAULTS } from "./http.js";
 import { readWithGemini, GEMINI_DEFAULT_MODEL } from "./gemini.js";
 import { readWithOpenRouter, OPENROUTER_DEFAULT_MODEL } from "./openrouter.js";
+import { readWithMistral, MISTRAL_DEFAULT_MODEL } from "./mistral.js";
 import { extractionPrompt } from "./prompt.js";
+import { compareCell, MIN_CONFIDENCE } from "../agree.js";
 
 export const READER_DEFAULTS = { requestBudget: 40, timeoutMs: HTTP_DEFAULTS.timeoutMs, retries: HTTP_DEFAULTS.retries };
 
@@ -23,6 +25,11 @@ export function readerConfig(env = (globalThis.process && globalThis.process.env
       apiKey: env.OPENROUTER_API_KEY || "",
       model: env.OPENROUTER_MODEL || OPENROUTER_DEFAULT_MODEL
     },
+    c: {
+      provider: "mistral",
+      apiKey: env.MISTRAL_API_KEY || "",
+      model: env.MISTRAL_MODEL || MISTRAL_DEFAULT_MODEL
+    },
     requestBudget: Number(env.READER_REQUEST_BUDGET || READER_DEFAULTS.requestBudget),
     timeoutMs: Number(env.READER_TIMEOUT_MS || READER_DEFAULTS.timeoutMs),
     retries: env.READER_RETRIES === undefined ? READER_DEFAULTS.retries : Number(env.READER_RETRIES)
@@ -30,7 +37,12 @@ export function readerConfig(env = (globalThis.process && globalThis.process.env
 }
 
 export function readersAvailable(config) {
-  return { a: Boolean(config.a.apiKey), b: Boolean(config.b.apiKey), both: Boolean(config.a.apiKey && config.b.apiKey) };
+  return {
+    a: Boolean(config.a.apiKey),
+    b: Boolean(config.b.apiKey),
+    c: Boolean(config.c && config.c.apiKey),
+    both: Boolean(config.a.apiKey && config.b.apiKey)
+  };
 }
 
 function provenanceOf(run) {
@@ -72,6 +84,60 @@ export async function readBoth(options) {
   };
 }
 
+// Line the two readings up by admission number and component key.
+export function joinSheets(responseA, responseB) {
+  const rowsA = new Map(responseA.rows.map((r) => [String((r.adm_no || {}).value || ""), r]));
+  const rowsB = new Map(responseB.rows.map((r) => [String((r.adm_no || {}).value || ""), r]));
+  const keys = responseA.components.map((c) => c.key);
+  const maxes = new Map(responseA.components.map((c) => [c.key, typeof c.max_marks === "number" ? c.max_marks : 5]));
+  const out = [];
+  for (const [admNo, rowA] of rowsA) {
+    const rowB = rowsB.get(admNo);
+    for (const key of keys) {
+      const cellA = rowA.marks ? rowA.marks[key] : null;
+      const cellB = rowB && rowB.marks ? rowB.marks[key] : null;
+      const verdict = cellA && cellB ? compareCell(cellA, cellB, maxes.get(key)) : { status: "missing" };
+      out.push({
+        admNo, component: key, verdict,
+        a: cellA ? cellA.value : null, b: cellB ? cellB.value : null,
+        max: maxes.get(key)
+      });
+    }
+  }
+  return out;
+}
+
+// A third reading settles a disagreement only when it matches exactly one of the
+// two, and only with real confidence. Anything else stays an exception: the
+// rule that a wrong mark never gets picked by a majority vote holds.
+export function tieBreak(disagreed, runC) {
+  const resolved = [];
+  const unresolved = [];
+  const rowsC = runC && runC.status === "ok"
+    ? new Map(runC.response.rows.map((r) => [String((r.adm_no || {}).value || ""), r]))
+    : null;
+  for (const cell of disagreed) {
+    const row = rowsC ? rowsC.get(cell.admNo) : null;
+    const cellC = row && row.marks ? row.marks[cell.component] : null;
+    const valueC = cellC && cellC.value !== null && cellC.value !== undefined ? Number(cellC.value) : null;
+    const confidence = cellC && typeof cellC.confidence === "number" ? cellC.confidence : 0;
+    const matchesA = valueC !== null && valueC === cell.a;
+    const matchesB = valueC !== null && valueC === cell.b;
+    if (valueC !== null && confidence >= MIN_CONFIDENCE && matchesA !== matchesB) {
+      resolved.push({
+        ...cell, value: valueC, source: "third_reader", model: runC.model,
+        confidence, agrees_with: matchesA ? "A" : "B"
+      });
+    } else {
+      unresolved.push({
+        ...cell, third: valueC, third_confidence: confidence,
+        third_status: runC ? runC.status : "not_requested"
+      });
+    }
+  }
+  return { resolved, unresolved, asked: Boolean(runC), model: runC ? runC.model : null };
+}
+
 // Every cell a failed reader was responsible for becomes an exception the
 // teacher sees. Never a blank, never a zero, never a guess.
 export function readerFailureExceptions(sheet, runs) {
@@ -93,4 +159,33 @@ export function readerFailureExceptions(sheet, runs) {
   return out;
 }
 
-export { Budget, extractionPrompt, readWithGemini, readWithOpenRouter, GEMINI_DEFAULT_MODEL, OPENROUTER_DEFAULT_MODEL };
+// One sheet end to end: A and B always, C only when they disagreed somewhere.
+export async function readSheetWithTieBreak(options) {
+  const { imageBase64, mimeType = "image/png", prompt = extractionPrompt(), config,
+    fetchImpl, sleep, budget = new Budget(config.requestBudget) } = options || {};
+
+  const runs = await readBoth({ imageBase64, mimeType, prompt, config, fetchImpl, sleep, budget });
+  const pairs = runs.a.status === "ok" && runs.b.status === "ok" ? joinSheets(runs.a.response, runs.b.response) : [];
+  const disagreed = pairs.filter((p) => p.verdict.status === "disagree");
+
+  let c = null;
+  if (disagreed.length && config.c && config.c.apiKey) {
+    c = await readWithMistral({
+      apiKey: config.c.apiKey, model: config.c.model,
+      imageBase64, mimeType, prompt, fetchImpl, sleep, budget,
+      timeoutMs: config.timeoutMs, retries: config.retries
+    });
+  }
+
+  return {
+    ...runs,
+    c,
+    provenance: [...runs.provenance, ...(c ? [provenanceOf(c)] : [])],
+    pairs,
+    disagreed: disagreed.length,
+    tieBreak: tieBreak(disagreed, c)
+  };
+}
+
+export { Budget, extractionPrompt, readWithGemini, readWithOpenRouter, readWithMistral,
+  GEMINI_DEFAULT_MODEL, OPENROUTER_DEFAULT_MODEL, MISTRAL_DEFAULT_MODEL };
