@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel harness · unfamiliar ERP grid</title>
+<style>
+  body { margin:0; font:12px/1.4 Arial, sans-serif; background:#eef1f4; padding-bottom:340px; }
+  .bar { background:#2c4a7c; color:#fff; padding:8px 12px; font-weight:700; }
+  .wrap { padding:10px 12px; }
+  table { border-collapse:collapse; background:#fff; width:100%; }
+  th, td { border:1px solid #b9c2cc; padding:3px 5px; text-align:center; }
+  th { background:#dfe6ee; font-size:11px; }
+  td.name { text-align:left; }
+  input { width:52px; padding:2px 3px; border:1px solid #b9c2cc; text-align:center; font:inherit; }
+  input.written { outline:2px solid #1f6b2b; background:#f2fbf2; }
+  #out { margin:10px 12px; background:#fff; border:1px solid #cfd8e3; padding:8px; font:11px/1.4 ui-monospace, monospace;
+    white-space:pre-wrap; max-height:200px; overflow:auto; }
+</style>
+</head>
+<body>
+<div class="bar">Vidya Sagar Public School &middot; Assessment Entry 2026-27</div>
+<div class="wrap">
+  <p>Class 8-C &middot; Mathematics &middot; FA-2</p>
+  <table id="t">
+    <thead><tr>
+      <th>Sr.No</th><th>Unique ID</th><th>Pupil</th>
+      <th>FA-I</th><th>FA-II</th><th>FA-III</th><th>FA-IV</th><th>FA-V</th><th>FA-VI</th>
+      <th>FA Sum</th><th>Paper</th><th>Final</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+<pre id="out">panel harness</pre>
+<script>
+  const rows = [
+    ["31845", "Kavya Nair"], ["31846", "Rehan Qureshi"], ["31847", "Ishita Bose"],
+    ["31848", "Manav Shetty"], ["31849", "Tara Iyer"], ["31850", "Nikhil Rane"],
+    ["31851", "Sara Khan"], ["31852", "Dev Patel"], ["31853", "Anaya Ghosh"],
+    ["31854", "Kabir Menon"], ["31855", "Meera Joshi"], ["31856", "Arjun Bhatt"]
+  ];
+  const body = document.getElementById("body");
+  rows.forEach(([id, name], i) => {
+    const tr = document.createElement("tr");
+    const marks = [4, 3, 5, 4, 2, 4].map((v) => `<td><input value="${v}"></td>`).join("");
+    tr.innerHTML = `<td>${i + 1}</td><td>${id}</td><td class="name">${name}</td>${marks}`
+      + `<td><input value="22"></td><td><input value="17"></td><td><input value="39"></td>`;
+    body.appendChild(tr);
+  });
+</script>
+<script src="../extension/grid.js"></script>
+<script src="../extension/content.js"></script>
+<script>
+  if (new URLSearchParams(location.search).get("automap") === "1") {
+    const api = globalThis.__markslens;
+    api.setMapping({ 0: "roll", 1: "admission", 2: "name", 3: "component", 4: "component",
+      5: "component", 6: "component", 7: "component", 8: "component" });
+    api.saveMapping();
+    setTimeout(() => {
+      const panel = document.getElementById("markslens-panel");
+      panel.querySelector("#ml-json").value = JSON.stringify([
+        { admNo: "31845", componentLabel: "FA-I", value: 4 },
+        { admNo: "31846", componentLabel: "FA-II", value: 3 },
+        { admNo: "31847", componentLabel: "FA-VI", value: 5 }
+      ]);
+      panel.querySelector("#ml-fill").click();
+      panel.querySelector("#ml-export").click();
+      document.getElementById("out").textContent = globalThis.__markslensCsv || "(no csv)";
+    }, 300);
+  }
+</script>
+</body>
+</html>
