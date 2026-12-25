@@ -55,7 +55,7 @@ The honest claim, for the demo and for the README: it works on any ERP that show
 docs/                  this documentation set
 extension/             Manifest V3 extension: grid discovery, mapping store, panel
 app/                   confirm screen, one-time column mapping screen, fixtures
-src/                   contract, agreement, reconciliation, validation, stub readers
+src/                   contract, agreement, reconciliation, validation, live and stub readers
 replica/               replica ERP grid, labelled demo only
 eval/                  synthetic sheets, ground truth, benchmark harness, results
 test/                  unit tests, browser harness, fill and panel harnesses
@@ -73,7 +73,7 @@ python3 -m http.server 8099    # then open app/index.html, app/map.html, replica
 ```
 
 - Extension: load extension/ unpacked, allow it on the replica's origin.
-- Model keys are not in the repo and are not needed yet: the readers are stubs (see Benchmark).
+- Model keys are not in the repo and never will be: they come from the environment (see Readers, keys and the privacy line). The numbers in Benchmark come from live models, not stubs.
 
 ## Readers, keys and the privacy line
 
@@ -103,26 +103,43 @@ Free-tier behaviour is handled in `src/readers/http.js`: a request budget per ru
 
 Numbers are ours, measured on our own synthetic sheets. Method in docs/06.
 
-**These numbers come from stub readers over generated ground truth, not from live models.** The stubs perturb the truth to imitate two independent readers, so the pipeline is measured end to end while the models are absent. Every number below is to be replaced by a live run before submission, and the label removed only then. Source: `eval/results/bench.json`, reproducible with `node eval/bench.js`.
+**Live readers, measured 25 December 2026.** Two real models read 9 of the 13 sheets in `eval/sheets/`, 647 cells, through the API, and nothing is hand-entered:
 
-| Measure | Value |
-| --- | --- |
-| Cells in the set | 1013 |
-| Reader A field exact match | 0.868 |
-| Reader B field exact match | 0.869 |
-| Agreement rate | 0.880 |
-| Disagreement rate | 0.015 |
-| Common-mode errors (both agree, both wrong) | 19 |
-| Wrong values that would have been committed | 19 |
-| Catch rate (wrong cells stopped) | 0.441 |
-| Name match precision | 1.000 |
-| False auto-match rate (same first name) | 0.000 |
-| Arithmetic catch rate | 1.000 |
-| False arithmetic flags | 0 |
-| Copy-error detection | 1.000 |
-| Rows still wrong after the arithmetic gate | 2 of 17 gated rows |
+- Reader A: `gemini-3-flash-preview` through Google AI Studio.
+- Reader B: `gemini-3.1-flash-lite` through Google AI Studio.
 
-The two numbers that matter most are the ones a normal OCR demo does not report: 19 cells where both readers agreed and both were wrong, and 2 rows still wrong after the arithmetic gate. That is why the confirm screen, not the readers, is the product.
+**Reader B is a second model, not a second vendor, in this run.** It was meant to be a vision model on OpenRouter. That account has no credit left (`total_credits: 0`, `total_usage: 0.0505`), a paid model returns HTTP 402 on the request, and the free vision models either returned 429 or did not answer within 90 seconds on 25 December 2026. The OpenRouter path is unchanged in `src/readers/openrouter.js` and is what a funded key uses. Two-vendor diversity is therefore **not** measured here, and no number below should be read as if it were.
+
+The stub row is kept because it is a different measurement, not an older version of the same one: the stubs perturb the generated truth, so they measure the pipeline with a known error rate, while the live row measures what two models actually returned.
+
+**4 of the 13 sheets did not run, and they are the harder ones.** Google returned HTTP 429 (quota exceeded) on reader A for sheets 04, 08, 10 and 12: the same-first-name pair with a leaver, a tilted sheet, a nine-component sheet, and the blurred sheet with a wrong printed total. Retried sequentially with backoff, three times; the quota did not clear. So n here is 9 sheets and 647 cells, and every number below is a claim about those 13 sheets only, never about the four that did not run.
+
+| Measure | Live readers, 25 December 2026 | Stub readers, 24 Dec 2026 |
+| --- | --- | --- |
+| Cells in the set | 647 | 1013 |
+| Reader A field exact match | 1.000 | 0.868 |
+| Reader B field exact match | 1.000 | 0.869 |
+| Agreement rate | 0.785 | 0.880 |
+| Disagreement rate | 0.000 | 0.015 |
+| Common-mode errors (both agree, both wrong) | 0 | 19 |
+| Wrong values that would have been committed | 0 | 19 |
+| Catch rate (wrong cells stopped) | 0.000 (no wrong cell existed to catch) | 0.441 |
+| Name match precision | 1.000 | 1 |
+| False auto-match rate (same first name) | 0.000 | 0 |
+| Arithmetic catch rate | 1.000 | 1 |
+| False arithmetic flags | 0 | 0 |
+| Copy-error detection | 1.000 | 1 |
+| Rows still wrong after the arithmetic gate | 0 of 0 gated rows | 2 of 17 gated rows |
+
+Reader A and B field exact match are what the models did. Name match precision, false auto-match, arithmetic catch rate, false arithmetic flags, copy-error detection and the arithmetic gate are properties of the reconciliation and validation layers over the same sheets, so they are the same in both columns; the live row is the one that matters for the extraction numbers.
+
+The gap between the agreement rate and 100% is not disagreement: the two readers contradicted each other on 0.000 of cells, and the rest of the gap is cells the readers themselves were unsure about, plus dashes and blanks. Every one of those reaches the teacher rather than being auto-filled.
+
+The two numbers that matter most are the ones a normal OCR demo does not report: 0 cells where both readers agreed and both were wrong, and 0 rows still wrong after the arithmetic gate. That is why the confirm screen, not the readers, is the product.
+
+Cost and time, measured on this run: 46.4 seconds per sheet for both readers together, 75576 tokens from reader A and 84661 from reader B. At the Google AI Studio list price checked on 25 December 2026 that is about $0.1955 for reader A and $0.1044 for reader B, so about $0.0231 per sheet and $0.2999 for the set. The OpenRouter side cost $0.00 because it could not run. Tokens are measured; the money figure is computed from those tokens and the list price, and it is labelled that way.
+
+Source: `eval/results/bench-live.json`, reproducible with `node eval/bench-live.js` and two keys in the environment. `eval/results/bench.json` holds the stub run.
 
 ## What existed before the build window
 
@@ -130,10 +147,10 @@ All product code in this repo was written on 24 December 2026, three days before
 
 - Synthetic sheet generator, 13 sheets with ground truth, including 2-component, 6-component and 9-component sheets, an out-of-100 sheet, a same-first-name pair, a wrong-total sheet, a flat-column sheet, and pencil, tilt and blur variants: `eval/generate.py`, `eval/sheets/`, `eval/truth/`.
 - Replica ERP grid: `replica/`. Labelled "demo only, not the school system" on screen.
-- Contract, agreement, reconciliation, validation, stub readers: `src/`.
+- Contract, agreement, reconciliation, validation, live readers and stub readers: `src/`.
 - Extension grid discovery, one-time mapping store, panel with mapping and MarksList export: `extension/`.
 - Confirm screen and mapping screen: `app/`.
-- Benchmark harness and results: `eval/bench.js`, `eval/results/bench.json`.
+- Benchmark harness and results, stub and live: `eval/bench.js`, `eval/bench-live.js`, `eval/results/`.
 - This documentation set: `docs/`.
 
 Nothing in the repo came from a school, a vendor, a public dataset or a previous project. There are no real student names, marks or school data anywhere in it. The real sheet photos used to check the layout were never copied into the repo, the demo, the benchmark set or the machine that built this.

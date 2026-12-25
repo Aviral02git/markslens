@@ -4,24 +4,24 @@ Every number in the README comes from this method, on our own synthetic sheets. 
 
 ## The synthetic set
 
-*40 sheets, generated to the real layout*
+*13 sheets in the committed set, generated to the real layout*
 
-| | Sheets | What it tests |
-| --- | --- | --- |
-| Clean printed | 8 | Baseline |
-| Handwritten pen | 10 | 1/7, 4/9, 5/6 confusion |
-| Faint pencil | 6 | Low contrast |
-| Crossed-out corrections | 6 | Final-value selection |
-| Mixed max marks | 4 | A component out of 10 or 100 |
-| Hinglish and shortened names | 4 | Admission-number key, near-miss matching |
-| Messy roster cases | 2 | Leaver, blank, dash, duplicate, spelling drift |
-| Two-component sheet | 2 | A subject with two columns, to prove no count is baked in |
-| Nine-column sheet | 2 | A wider subject, with one column that has no ERP component |
-| Two-digit marks | 2 | Out of 100, to break any single-digit assumption |
-| Same first name | 2 | Two students named Ritika, one written as Ritika S. |
-| Wrong totals | 2 | The sheet's own Total FA disagrees with its components |
-| Copy errors | 2 | The same value repeated down a whole column |
-| Already-filled grids | 2 | The ERP already holds marks for that component |
+`eval/generate.py` writes each sheet and its ground truth from a seed, so the set is exactly reproducible. This is what the committed set contains today:
+
+| Case | Sheets | Which sheets | What it tests |
+| --- | --- | --- | --- |
+| Six-component sheet, pen | 6 | 01, 03, 04, 08, 11, 13 | Baseline |
+| Six-component sheet, faint pencil | 3 | 02, 07, 12 | Low contrast, 1/7, 4/9, 5/6 confusion |
+| Tilt and blur | 6 | 02, 03, 08, 10, 12, 07 | A photo taken slightly crooked or soft |
+| Two-component sheet | 2 | 05, 09 | A subject with two columns, to prove no count is baked in |
+| Nine-component sheet | 2 | 06, 10 | A wider subject, more columns than the ERP grid shows at once |
+| Marks out of 100 | 1 | 07 | Two-digit marks, to break any single-digit assumption |
+| Same first name | 2 | 04, 11 | Two students named Ritika, one written as Ritika S. |
+| Leaver on the sheet | 1 | 04 | An admission number the roster does not hold |
+| Wrong printed total | 2 | 03 (2 rows), 12 (1 row) | The sheet's own Total FA disagrees with its components |
+| Copy error | 1 | 13 | The same value repeated down a whole column |
+
+The generator is written so the set can be widened (clean printed sheets, Hinglish name variants, already-filled grids, duplicate rows), and those cases are not in the committed set yet. A number in this document never describes a case the set does not contain: the counts above are read off `eval/truth/` and `eval/generate.py`.
 
 Each sheet is generated to the paper layout: header block with session, subject, section and teacher, then serial, ADM. NO., NAME OF STUDENTS, six components out of 5, Total FA, Written Test, Total. Names are generated. No real student data is used anywhere, including the images in the repo.
 
@@ -103,4 +103,15 @@ Each sheet is generated to the paper layout: header block with session, subject,
 - Grok is not used: xAI has no free tier for it, Grok needs prepaid credits, and prepaid credits are not purchasable with an Indian payment card. Recorded here so the answer is a fact, not an opinion.
 - One request budget per run (`READER_REQUEST_BUDGET`, default 40), a timeout per request, and retry with backoff honouring `Retry-After`.
 - A reader that fails or is throttled is recorded as failed, and every cell it owed becomes an exception for the teacher. Those cells are counted separately as `reader_failure_exceptions`, never folded into accuracy as if the reader had answered.
-- Until this has run with keys, the stub numbers in the README are the only measured set, and they say so. The live script refuses to run without both keys.
+- The live script refuses to run without both keys. It has now run: see the README for the measured numbers and `eval/results/bench-live.json` for the per-sheet record.
+
+### What the live run of 25 December 2026 actually was
+
+- 9 of the 13 sheets, 647 cells, both readers answering. The other four (04, 08, 10, 12) returned HTTP 429 quota errors on reader A and are named in the README; three sequential retries with backoff did not clear the quota. 46.4 seconds per sheet for the pair.
+- Reader A: `gemini-3-flash-preview` through Google AI Studio, paid tier.
+- Reader B: `gemini-3.1-flash-lite` through Google AI Studio. **This is a second model, not a second vendor.** OpenRouter had no credit (`total_credits: 0`), a paid model returned HTTP 402, and the free vision models returned 429 or did not answer within 90 seconds. The OpenRouter code path is unchanged and is what a funded key uses; the two-vendor claim is untested until then.
+- The first pass read six sheets at a time (`BENCH_CONCURRENCY`), which is what tripped the AI Studio rate limit; the retries ran one at a time. Concurrency changes wall-clock time, not accuracy, but it does change how many sheets a quota will let through, and that is recorded here rather than hidden.
+- Every failure is in the result file. `reader_failure_exceptions` is reported separately and never folded into accuracy as if the reader had answered.
+- What is still not measured: the four sheets the quota blocked, a second vendor, real school sheets (never, by rule), and a paid non-training endpoint.
+- Catch rate reads 0.000 because no cell was wrong on the sheets that ran, so there was nothing to catch. A catch rate with a zero denominator is not a result; the stub row shows what the same measure looks like when errors exist.
+
