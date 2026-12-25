@@ -9,6 +9,11 @@ import { postJson, HTTP_DEFAULTS } from "./http.js";
 
 export const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 export const GEMINI_DEFAULT_MODEL = "gemini-flash-latest";
+// A sheet with nine components and a dozen rows is a long answer, and a thinking
+// model spends output tokens before it writes any JSON. The default cap truncates
+// that answer mid-object, which reads as "response was not JSON" and loses the
+// whole sheet, so the cap is raised explicitly instead of left to the default.
+export const GEMINI_DEFAULT_MAX_OUTPUT_TOKENS = 65536;
 
 export async function readWithGemini(options) {
   const {
@@ -29,7 +34,11 @@ export async function readWithGemini(options) {
         { inline_data: { mime_type: mimeType, data: imageBase64 } }
       ]
     }],
-    generationConfig: { response_mime_type: "application/json", temperature: 0 }
+    generationConfig: {
+      response_mime_type: "application/json",
+      temperature: 0,
+      maxOutputTokens: Number((globalThis.process && globalThis.process.env && globalThis.process.env.GEMINI_MAX_OUTPUT_TOKENS) || GEMINI_DEFAULT_MAX_OUTPUT_TOKENS)
+    }
   };
 
   const res = await postJson(url, {
