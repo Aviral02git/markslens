@@ -14,7 +14,8 @@ export async function readWithOpenRouter(options) {
     apiKey, imageBase64, mimeType = "image/png", prompt,
     model = OPENROUTER_DEFAULT_MODEL, endpoint = OPENROUTER_ENDPOINT,
     fetchImpl, budget, sleep, timeoutMs = HTTP_DEFAULTS.timeoutMs, retries = HTTP_DEFAULTS.retries,
-    referer = "https://github.com/Aviral02git/markslens", title = "MarksLens"
+    referer = "https://github.com/Aviral02git/markslens", title = "MarksLens",
+    maxTokens = Number((globalThis.process && globalThis.process.env && globalThis.process.env.OPENROUTER_MAX_TOKENS) || 0)
   } = options || {};
 
   if (!apiKey) {
@@ -24,6 +25,7 @@ export async function readWithOpenRouter(options) {
   const body = {
     model,
     temperature: 0,
+    ...(maxTokens > 0 ? { max_tokens: maxTokens } : {}),
     response_format: { type: "json_object" },
     messages: [{
       role: "user",

@@ -13,12 +13,12 @@ export const GEMINI_DEFAULT_MODEL = "gemini-flash-latest";
 export async function readWithGemini(options) {
   const {
     apiKey, imageBase64, mimeType = "image/png", prompt,
-    model = GEMINI_DEFAULT_MODEL, endpoint = GEMINI_ENDPOINT,
+    model = GEMINI_DEFAULT_MODEL, endpoint = GEMINI_ENDPOINT, reader = "A",
     fetchImpl, budget, sleep, timeoutMs = HTTP_DEFAULTS.timeoutMs, retries = HTTP_DEFAULTS.retries
   } = options || {};
 
   if (!apiKey) {
-    return { reader: "A", provider: "google", model, status: "failed", error: "no API key", attempts: 0 };
+    return { reader, provider: "google", model, status: "failed", error: "no API key", attempts: 0 };
   }
 
   const url = endpoint + "/" + encodeURIComponent(model) + ":generateContent";
@@ -38,7 +38,7 @@ export async function readWithGemini(options) {
   });
 
   if (!res.ok) {
-    return { reader: "A", provider: "google", model, status: "failed", error: res.error, status_code: res.status, attempts: res.attempts };
+    return { reader, provider: "google", model, status: "failed", error: res.error, status_code: res.status, attempts: res.attempts };
   }
 
   const candidate = res.json && res.json.candidates && res.json.candidates[0];
@@ -48,14 +48,14 @@ export async function readWithGemini(options) {
   let parsed = null;
   try { parsed = JSON.parse(text); } catch (err) {
     return {
-      reader: "A", provider: "google", model, status: "failed",
+      reader, provider: "google", model, status: "failed",
       error: "response was not JSON: " + String(text).slice(0, 200), attempts: res.attempts
     };
   }
 
   const usage = res.json.usageMetadata || {};
   return {
-    reader: "A", provider: "google",
+    reader, provider: "google",
     model: res.json.modelVersion || model,
     requested_model: model,
     status: "ok",

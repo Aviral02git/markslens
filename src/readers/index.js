@@ -20,11 +20,17 @@ export function readerConfig(env = (globalThis.process && globalThis.process.env
       apiKey: env.GEMINI_API_KEY || env.GOOGLE_AI_STUDIO_KEY || "",
       model: env.GEMINI_MODEL || GEMINI_DEFAULT_MODEL
     },
-    b: {
-      provider: "openrouter",
-      apiKey: env.OPENROUTER_API_KEY || "",
-      model: env.OPENROUTER_MODEL || OPENROUTER_DEFAULT_MODEL
-    },
+    b: env.READER_B_PROVIDER === "google"
+      ? {
+          provider: "google",
+          apiKey: env.GEMINI_B_API_KEY || env.GEMINI_API_KEY || "",
+          model: env.GEMINI_B_MODEL || "gemini-3.1-flash-lite-preview"
+        }
+      : {
+          provider: "openrouter",
+          apiKey: env.OPENROUTER_API_KEY || "",
+          model: env.OPENROUTER_MODEL || OPENROUTER_DEFAULT_MODEL
+        },
     c: {
       provider: "mistral",
       apiKey: env.MISTRAL_API_KEY || "",
@@ -72,10 +78,15 @@ export async function readBoth(options) {
     apiKey: config.a.apiKey, model: config.a.model,
     imageBase64, mimeType, prompt, ...shared
   });
-  const b = await readWithOpenRouter({
-    apiKey: config.b.apiKey, model: config.b.model,
-    imageBase64, mimeType, prompt, ...shared
-  });
+  const b = config.b.provider === "google"
+    ? await readWithGemini({
+        apiKey: config.b.apiKey, model: config.b.model, reader: "B",
+        imageBase64, mimeType, prompt, ...shared
+      })
+    : await readWithOpenRouter({
+        apiKey: config.b.apiKey, model: config.b.model,
+        imageBase64, mimeType, prompt, ...shared
+      });
 
   return {
     a, b,
