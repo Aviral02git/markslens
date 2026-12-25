@@ -103,23 +103,23 @@ Free-tier behaviour is handled in `src/readers/http.js`: a request budget per ru
 
 Numbers are ours, measured on our own synthetic sheets. Method in docs/06.
 
-**Live readers, measured 25 December 2026.** Two real models read 9 of the 13 sheets in `eval/sheets/`, 647 cells, through the API, and nothing is hand-entered:
+**Live readers, measured 25 December 2026.** Two real models read 11 of the 13 sheets in `eval/sheets/`, 827 cells, through the API, and nothing is hand-entered:
 
-- Reader A: `gemini-3-flash-preview` through Google AI Studio.
+- Reader A: `gemini-3.6-flash` through Google AI Studio.
 - Reader B: `gemini-3.1-flash-lite` through Google AI Studio.
 
 **Reader B is a second model, not a second vendor, in this run.** It was meant to be a vision model on OpenRouter. That account has no credit left (`total_credits: 0`, `total_usage: 0.0505`), a paid model returns HTTP 402 on the request, and the free vision models either returned 429 or did not answer within 90 seconds on 25 December 2026. The OpenRouter path is unchanged in `src/readers/openrouter.js` and is what a funded key uses. Two-vendor diversity is therefore **not** measured here, and no number below should be read as if it were.
 
-The stub row is kept because it is a different measurement, not an older version of the same one: the stubs perturb the generated truth, so they measure the pipeline with a known error rate, while the live row measures what two models actually returned.
+**2 of the 13 sheets did not run.** sheet-10, sheet-13 returned HTTP 429 quota errors on reader A, and retries with backoff do not clear a daily cap, so n here is 11 sheets and 827 cells. Every number below is a claim about those 11 sheets only. The two missing ones are the nine-component sheet (108 cells) and the copy-error sheet (78 cells), which is why the table says nothing about a nine-column grid or a flat column.
 
-**4 of the 13 sheets did not run, and they are the harder ones.** Google returned HTTP 429 (quota exceeded) on reader A for sheets 04, 08, 10 and 12: the same-first-name pair with a leaver, a tilted sheet, a nine-component sheet, and the blurred sheet with a wrong printed total. Retried sequentially with backoff, three times; the quota did not clear. So n here is 9 sheets and 647 cells, and every number below is a claim about those 13 sheets only, never about the four that did not run.
+The stub row is kept because it is a different measurement, not an older version of the same one: the stubs perturb the generated truth, so they measure the pipeline with a known error rate, while the live row measures what two models actually returned.
 
 | Measure | Live readers, 25 December 2026 | Stub readers, 24 Dec 2026 |
 | --- | --- | --- |
-| Cells in the set | 647 | 1013 |
+| Cells in the set | 827 | 1013 |
 | Reader A field exact match | 1.000 | 0.868 |
 | Reader B field exact match | 1.000 | 0.869 |
-| Agreement rate | 0.785 | 0.880 |
+| Agreement rate | 0.779 | 0.880 |
 | Disagreement rate | 0.000 | 0.015 |
 | Common-mode errors (both agree, both wrong) | 0 | 19 |
 | Wrong values that would have been committed | 0 | 19 |
@@ -133,11 +133,11 @@ The stub row is kept because it is a different measurement, not an older version
 
 Reader A and B field exact match are what the models did. Name match precision, false auto-match, arithmetic catch rate, false arithmetic flags, copy-error detection and the arithmetic gate are properties of the reconciliation and validation layers over the same sheets, so they are the same in both columns; the live row is the one that matters for the extraction numbers.
 
-The gap between the agreement rate and 100% is not disagreement: the two readers contradicted each other on none of the 647 cells, and the rest of the gap is cells the readers themselves were unsure about (10.1% of cells fell below the confidence floor), plus dashes and blanks. Every one of those reaches the teacher rather than being auto-filled.
+The gap between the agreement rate and 100% is not disagreement: the two readers contradicted each other on 0.0% of cells, and the rest of the gap is cells the readers themselves were unsure about (11.0% of cells fell below the confidence floor), plus dashes and blanks. Every one of those reaches the teacher rather than being auto-filled.
 
 The two numbers that matter most are the ones a normal OCR demo does not report: 0 cells where both readers agreed and both were wrong, and 0 rows still wrong after the arithmetic gate. That is why the confirm screen, not the readers, is the product.
 
-Cost and time, measured on this run: 46.4 seconds per sheet for both readers together, 75576 tokens from reader A and 84661 from reader B. At the Google AI Studio list price checked on 25 December 2026 that is about $0.1955 for reader A and $0.1044 for reader B, so about $0.0231 per sheet and $0.2999 for the set. The OpenRouter side cost $0.00 because it could not run. Tokens are measured; the money figure is computed from those tokens and the list price, and it is labelled that way.
+Cost and time, measured on this run: 98.0 seconds per sheet for both readers together, 85629 tokens from reader A and 84661 from reader B. At the Google AI Studio list price checked on 25 December 2026 that is about $0.2752 for reader A and $0.1044 for reader B, so about $0.0345 per sheet and $0.3796 for the set. The OpenRouter side cost $0.00 because it could not run. Tokens are measured; the money figure is computed from those tokens and the list price, and it is labelled that way.
 
 Source: `eval/results/bench-live.json`, reproducible with `node eval/bench-live.js` and two keys in the environment. `eval/results/bench.json` holds the stub run.
 

@@ -107,11 +107,12 @@ Each sheet is generated to the paper layout: header block with session, subject,
 
 ### What the live run of 25 December 2026 actually was
 
-- 9 of the 13 sheets, 647 cells, both readers answering. The other four (04, 08, 10, 12) returned HTTP 429 quota errors on reader A and are named in the README; three sequential retries with backoff did not clear the quota. 46.4 seconds per sheet for the pair.
-- Reader A: `gemini-3-flash-preview` through Google AI Studio, paid tier.
-- Reader B: `gemini-3.1-flash-lite` through Google AI Studio. **This is a second model, not a second vendor.** OpenRouter had no credit (`total_credits: 0`), a paid model returned HTTP 402, and the free vision models returned 429 or did not answer within 90 seconds. The OpenRouter code path is unchanged and is what a funded key uses; the two-vendor claim is untested until then.
-- The first pass read six sheets at a time (`BENCH_CONCURRENCY`), which is what tripped the AI Studio rate limit; the retries ran one at a time. Concurrency changes wall-clock time, not accuracy, but it does change how many sheets a quota will let through, and that is recorded here rather than hidden.
+- 11 of 13 sheets, 827 cells, both readers answering, 98.0 seconds per sheet for the pair.
+- Reader A: `gemini-3.6-flash` through Google AI Studio, paid tier. Reader B: `gemini-3.1-flash-lite` through Google AI Studio.
+- **Reader B is a second model, not a second vendor.** OpenRouter had no credit (`total_credits: 0`), a paid model returned HTTP 402, and the free vision models returned 429 or did not answer within 90 seconds. The OpenRouter code path is unchanged and is what a funded key uses; the two-vendor claim is untested until then.
+- **The quota history, because it shaped which models ran.** `gemini-3-flash-preview` hit its daily cap after about 27 requests on 25 Dec: HTTP 429, `retryDelay: 54230s` (about 15 hours). The second key in the vault is on a project with no credit and returns 402, so key failover has no target and no retry can shorten a daily cap. The set was then re-read with `gemini-3.6-flash`, which had quota left; that model hit the same daily cap after about 13 requests, so sheets 10 and 13 are still short and the n above is 11 sheets, not 13. A third model answered 503 (high demand) or did not answer at all, so no further retry was possible the same evening.
+- **A real bug the first pass hid.** Three sheets first came back as "response was not JSON". The answer was truncated: a wide sheet plus a thinking model exceeded the default output-token cap, so the JSON ended mid-object and the whole sheet was lost. `src/readers/gemini.js` now sets `maxOutputTokens` explicitly (65536 by default, `GEMINI_MAX_OUTPUT_TOKENS` to override), and that recovered sheet-04, 90 cells. This is a transport bug, not a model limit, and it would have hit a teacher on any wide sheet.
+- Sheets were read two at a time (`BENCH_CONCURRENCY`). Concurrency changes wall-clock time, not accuracy, but it does change how many sheets a quota lets through, so it is recorded.
 - Every failure is in the result file. `reader_failure_exceptions` is reported separately and never folded into accuracy as if the reader had answered.
-- What is still not measured: the four sheets the quota blocked, a second vendor, real school sheets (never, by rule), and a paid non-training endpoint.
+- What is still not measured: a second vendor, real school sheets (never, by rule), and a paid non-training endpoint.
 - Catch rate reads 0.000 because no cell was wrong on the sheets that ran, so there was nothing to catch. A catch rate with a zero denominator is not a result; the stub row shows what the same measure looks like when errors exist.
-

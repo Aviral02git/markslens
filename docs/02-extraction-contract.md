@@ -74,6 +74,6 @@ The sheet prints Total FA, Written Test and Total. Those numbers are read as pri
 
 ## Cost per sheet
 
-Measured on the 25 December 2026 run: 75576 tokens from reader A and 84661 from reader B over 13 sheets, which is about 12326 tokens per sheet for the pair. At the Google AI Studio list price checked on 25 December 2026 that is about $0.0231 per sheet, so a 13-sheet set costs about $0.2999. Tokens are measured from the returned usage numbers; the money figure is computed from those tokens and the list price, and it says so rather than pretending to be a bill.
+Measured on the 25 December 2026 run: 85629 tokens from reader A and 84661 from reader B over 11 sheets, which is about 15481 tokens per sheet for the pair. At the Google AI Studio list price checked on 25 December 2026 that is about $0.0345 per sheet, so a 11-sheet set costs about $0.3796. Tokens are measured from the returned usage numbers; the money figure is computed from those tokens and the list price, and it says so rather than pretending to be a bill.
 
 > **Unverified.** Model names and list prices were checked on 25 December 2026 and can change. The price is per million tokens on the paid AI Studio tier; the free tier has its own quota and its own rules about training on what it is sent.
