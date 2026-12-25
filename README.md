@@ -133,7 +133,7 @@ The stub row is kept because it is a different measurement, not an older version
 
 Reader A and B field exact match are what the models did. Name match precision, false auto-match, arithmetic catch rate, false arithmetic flags, copy-error detection and the arithmetic gate are properties of the reconciliation and validation layers over the same sheets, so they are the same in both columns; the live row is the one that matters for the extraction numbers.
 
-The gap between the agreement rate and 100% is not disagreement: the two readers contradicted each other on 0.000 of cells, and the rest of the gap is cells the readers themselves were unsure about, plus dashes and blanks. Every one of those reaches the teacher rather than being auto-filled.
+The gap between the agreement rate and 100% is not disagreement: the two readers contradicted each other on none of the 647 cells, and the rest of the gap is cells the readers themselves were unsure about (10.1% of cells fell below the confidence floor), plus dashes and blanks. Every one of those reaches the teacher rather than being auto-filled.
 
 The two numbers that matter most are the ones a normal OCR demo does not report: 0 cells where both readers agreed and both were wrong, and 0 rows still wrong after the arithmetic gate. That is why the confirm screen, not the readers, is the product.
 
