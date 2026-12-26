@@ -30,13 +30,13 @@
         "provider": "google",
         "model": "gemini-3.6-flash",
         "sheets": 13,
-        "failures": 2,
-        "input": 15294,
-        "output": 70335,
+        "failures": 0,
+        "input": 18095,
+        "output": 84780,
         "tokens": {
-          "input": 15294,
-          "output": 70335,
-          "total": 85629
+          "input": 18095,
+          "output": 84780,
+          "total": 102875
         }
       },
       "B": {
@@ -54,28 +54,25 @@
       }
     },
     "sheets": 13,
-    "sheets_with_both_readers": 11,
-    "cells": 827,
+    "sheets_with_both_readers": 13,
+    "cells": 1013,
     "a_exact": 1.0,
     "b_exact": 1.0,
-    "agreement_rate": 0.7787,
+    "agreement_rate": 0.7878,
     "disagreement_rate": 0.0,
-    "low_confidence_rate": 0.11,
-    "absent_or_blank_cells": 92,
+    "low_confidence_rate": 0.1066,
+    "absent_or_blank_cells": 107,
     "common_mode_errors": 0,
-    "reader_failure_exceptions": 186,
-    "failed_sheets": [
-      "sheet-10",
-      "sheet-13"
-    ],
+    "reader_failure_exceptions": 0,
+    "failed_sheets": [],
     "tie_break_asked_on_sheets": 0,
     "tie_break_resolved_cells": 0,
     "tie_break_still_exceptions": 0,
-    "budget_used": 207,
-    "seconds_total": 1274.3,
-    "seconds_per_sheet": 98.0,
+    "budget_used": 195,
+    "seconds_total": 1374.2,
+    "seconds_per_sheet": 105.7,
     "downstream": {
-      "cells": 827,
+      "cells": 1013,
       "readerA_field_exact": 1.0,
       "readerB_field_exact": 1.0,
       "common_mode_errors": 0,
@@ -10648,22 +10645,34 @@
     },
     {
       "sheet": "sheet-10",
-      "seconds": 14.8,
+      "seconds": 50.8,
       "statuses": {
-        "a": "failed",
+        "a": "ok",
         "b": "ok",
         "c": "not asked"
       },
+      "parse_attempts": [
+        {
+          "attempt": 1,
+          "thinking_budget": 0,
+          "a": "ok",
+          "b": "ok",
+          "malformed": false
+        }
+      ],
       "provenance": [
         {
           "reader": "A",
           "provider": "google",
-          "model": "gemini-3.5-flash",
+          "model": "gemini-3.6-flash",
           "requested_model": "gemini-3.5-flash",
-          "status": "failed",
-          "attempts": 3,
-          "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* ",
-          "tokens": null
+          "status": "ok",
+          "attempts": 1,
+          "error": null,
+          "tokens": {
+            "input": 1414,
+            "output": 9189
+          }
         },
         {
           "reader": "B",
@@ -10681,15 +10690,14 @@
       ],
       "budget": {
         "max": 40,
-        "used": 7,
+        "used": 2,
         "refused": 0
       },
       "validation": {
         "a": {
-          "ok": false,
-          "errors": [
-            "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-          ]
+          "ok": true,
+          "errors": [],
+          "warnings": []
         },
         "b": {
           "ok": true,
@@ -10697,765 +10705,1629 @@
           "warnings": []
         }
       },
-      "cells": [],
-      "exceptions": [
+      "cells": [
         {
           "admNo": "2300",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-        },
-        {
-          "admNo": "2300",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-        },
-        {
-          "admNo": "2300",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2300",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "low_confidence",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "admNo": "2300",
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "admNo": "2300",
+          "component": "lab_work",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2303",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2308",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2310",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2312",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "low_confidence",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "low_confidence",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "low_confidence",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2317",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "low_confidence",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2318",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "low_confidence",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2323",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "low_confidence",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2326",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "low_confidence",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2329",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "absent",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "low_confidence",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2330",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "notebook",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "notebook",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "portfolio",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "portfolio",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2334",
-          "componentKey": "lab_work",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "lab_work",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         }
       ],
+      "exceptions": [],
       "tieBreak": {
         "asked": false,
         "model": null,
@@ -11463,9 +12335,9 @@
         "unresolved": []
       },
       "downstream": {
-        "field_cells": 0,
-        "a_right": 0,
-        "b_right": 0,
+        "field_cells": 108,
+        "a_right": 108,
+        "b_right": 108,
         "common_mode_errors": 0,
         "wrong_committed": 0,
         "caught_for_review": 0,
@@ -11473,7 +12345,7 @@
           "rows_gated": 0,
           "rows_still_wrong": 0
         },
-        "matched": 0,
+        "matched": 12,
         "match_precision": 1,
         "false_auto_matches": 0,
         "ambiguous_rows": 0,
@@ -14264,22 +15136,34 @@
     },
     {
       "sheet": "sheet-13",
-      "seconds": 13.9,
+      "seconds": 77.8,
       "statuses": {
-        "a": "failed",
+        "a": "ok",
         "b": "ok",
         "c": "not asked"
       },
+      "parse_attempts": [
+        {
+          "attempt": 1,
+          "thinking_budget": 0,
+          "a": "ok",
+          "b": "ok",
+          "malformed": false
+        }
+      ],
       "provenance": [
         {
           "reader": "A",
           "provider": "google",
-          "model": "gemini-3.5-flash",
+          "model": "gemini-3.6-flash",
           "requested_model": "gemini-3.5-flash",
-          "status": "failed",
-          "attempts": 3,
-          "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* ",
-          "tokens": null
+          "status": "ok",
+          "attempts": 1,
+          "error": null,
+          "tokens": {
+            "input": 1387,
+            "output": 5256
+          }
         },
         {
           "reader": "B",
@@ -14297,15 +15181,14 @@
       ],
       "budget": {
         "max": 40,
-        "used": 11,
+        "used": 4,
         "refused": 0
       },
       "validation": {
         "a": {
-          "ok": false,
-          "errors": [
-            "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-          ]
+          "ok": true,
+          "errors": [],
+          "warnings": []
         },
         "b": {
           "ok": true,
@@ -14313,555 +15196,1179 @@
           "warnings": []
         }
       },
-      "cells": [],
-      "exceptions": [
+      "cells": [
         {
           "admNo": "2242",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-        },
-        {
-          "admNo": "2242",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
-        },
-        {
-          "admNo": "2242",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2242",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2242",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2242",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "admNo": "2242",
+          "component": "problem_solving",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "admNo": "2242",
+          "component": "mathematical_sensibility",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "low_confidence",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2245",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2247",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2251",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "low_confidence",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "low_confidence",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2252",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "low_confidence",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2257",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2260",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "low_confidence",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2262",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": null,
+          "a": null,
+          "b": null,
+          "status": "blank",
+          "agreed_value": null,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "low_confidence",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2266",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2269",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2270",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 3,
+          "a": 3,
+          "b": 3,
+          "status": "agreed",
+          "agreed_value": 3,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2274",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 1,
+          "a": 1,
+          "b": 1,
+          "status": "agreed",
+          "agreed_value": 1,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "conceptual_understanding",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "conceptual_understanding",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "low_confidence",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "spatial_relationships",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "spatial_relationships",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "agreed",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "unit_conversion",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "unit_conversion",
+          "truth": 4,
+          "a": 4,
+          "b": 4,
+          "status": "agreed",
+          "agreed_value": 4,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "procedural_ability",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "procedural_ability",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "problem_solving",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "problem_solving",
+          "truth": 5,
+          "a": 5,
+          "b": 5,
+          "status": "agreed",
+          "agreed_value": 5,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         },
         {
           "admNo": "2278",
-          "componentKey": "mathematical_sensibility",
-          "reason": "reader_failed",
-          "reader": "A",
-          "detail": "google gemini-3.5-flash: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+          "component": "mathematical_sensibility",
+          "truth": 2,
+          "a": 2,
+          "b": 2,
+          "status": "low_confidence",
+          "agreed_value": 2,
+          "a_correct": true,
+          "b_correct": true,
+          "provenance": {
+            "a": "gemini-3.6-flash",
+            "b": "gemini-3.1-flash-lite"
+          }
         }
       ],
+      "exceptions": [],
       "tieBreak": {
         "asked": false,
         "model": null,
@@ -14869,9 +16376,9 @@
         "unresolved": []
       },
       "downstream": {
-        "field_cells": 0,
-        "a_right": 0,
-        "b_right": 0,
+        "field_cells": 78,
+        "a_right": 78,
+        "b_right": 78,
         "common_mode_errors": 0,
         "wrong_committed": 0,
         "caught_for_review": 0,
@@ -14879,7 +16386,7 @@
           "rows_gated": 0,
           "rows_still_wrong": 0
         },
-        "matched": 0,
+        "matched": 13,
         "match_precision": 1,
         "false_auto_matches": 0,
         "ambiguous_rows": 0,

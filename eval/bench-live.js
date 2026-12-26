@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compareCell } from "../src/agree.js";
 import { validateResponse } from "../src/contract.js";
-import { readSheetWithTieBreak, readerConfig, readersAvailable, readerFailureExceptions, Budget } from "../src/readers/index.js";
+import { readSheetWithParseRetry, readerConfig, readersAvailable, readerFailureExceptions, Budget } from "../src/readers/index.js";
 import { sheetMetrics, totalsFrom } from "./live-metrics.js";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -70,7 +70,7 @@ async function runSheet(file) {
   const truth = JSON.parse(fs.readFileSync(path.join(TRUTH, id + ".json"), "utf8"));
   const imageBase64 = fs.readFileSync(path.join(SHEETS, file)).toString("base64");
   const sheetStartedAt = Date.now();
-  const runs = await readSheetWithTieBreak({ imageBase64, mimeType: "image/png", config, budget });
+  const runs = await readSheetWithParseRetry({ imageBase64, mimeType: "image/png", config, budget });
   for (const reader of ["a", "b"]) {
     if (runs[reader] && runs[reader].status === "ok") {
       runs[reader].response = mapByPosition(runs[reader].response, truth);
@@ -81,6 +81,7 @@ async function runSheet(file) {
     sheet: id,
     seconds: Number(((Date.now() - sheetStartedAt) / 1000).toFixed(1)),
     statuses: { a: runs.a.status, b: runs.b.status, c: runs.c ? runs.c.status : "not asked" },
+    parse_attempts: runs.parse_attempts,
     provenance: runs.provenance,
     budget: runs.budget,
     validation: {},

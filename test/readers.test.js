@@ -7,7 +7,7 @@ import { postJson, Budget } from "../src/readers/http.js";
 import { readWithGemini } from "../src/readers/gemini.js";
 import { readWithOpenRouter } from "../src/readers/openrouter.js";
 import { readWithMistral } from "../src/readers/mistral.js";
-import { readBoth, readerConfig, readerFailureExceptions, readersAvailable, joinSheets, tieBreak, readSheetWithTieBreak } from "../src/readers/index.js";
+import { readBoth, readerConfig, readerFailureExceptions, readersAvailable, joinSheets, tieBreak, readSheetWithTieBreak, readSheetWithParseRetry } from "../src/readers/index.js";
 
 let pass = 0;
 const failures = [];
@@ -216,6 +216,83 @@ await test("the third reader is not called when the first two agree", async () =
   assert.equal(runs.c, null);
   assert.equal(labels.some((u) => u.includes("mistral")), false);
   assert.equal(runs.tieBreak.asked, false);
+});
+
+
+// A malformed answer costs one more attempt, not the sheet.
+const geminiOk = () => ({
+  modelVersion: "gemini-test",
+  candidates: [{ content: { parts: [{ text: JSON.stringify(sheetJson) }] } }],
+  usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 20 }
+});
+const geminiProse = { candidates: [{ content: { parts: [{ text: "I am not able to read this sheet." }] } }] };
+const openRouterOk = { model: "openrouter-test", choices: [{ message: { content: JSON.stringify(sheetJson) } }] };
+
+const retryConfig = () => ({
+  a: { provider: "google", apiKey: "key-a", model: "gemini-test" },
+  b: { provider: "openrouter", apiKey: "key-b", model: "openrouter-test" },
+  c: { provider: "mistral", apiKey: "", model: "pixtral" },
+  requestBudget: 10, timeoutMs: 1000, retries: 0, thinkingBudget: 0
+});
+
+await test("a prose answer is read again instead of losing the sheet", async () => {
+  let geminiCalls = 0;
+  const fetchImpl = async (url) => {
+    if (String(url).includes("generativelanguage")) {
+      geminiCalls += 1;
+      return jsonResponse(geminiCalls === 1 ? geminiProse : geminiOk());
+    }
+    return jsonResponse(openRouterOk);
+  };
+  const runs = await readSheetWithParseRetry({
+    imageBase64: "AAAA", config: retryConfig(), fetchImpl, sleep: noSleep, budget: new Budget(10)
+  });
+  assert.equal(runs.a.status, "ok");
+  assert.equal(runs.b.status, "ok");
+  assert.equal(runs.parse_attempts.length, 2);
+  assert.equal(runs.parse_attempts[0].malformed, true);
+  assert.equal(runs.parse_attempts[1].malformed, false);
+  assert.equal(geminiCalls, 2);
+});
+
+await test("a retry replaces the attempt and cannot double-count a cell", async () => {
+  let geminiCalls = 0;
+  const fetchImpl = async (url) => {
+    if (String(url).includes("generativelanguage")) {
+      geminiCalls += 1;
+      return jsonResponse(geminiCalls === 1 ? geminiProse : geminiOk());
+    }
+    return jsonResponse(openRouterOk);
+  };
+  const runs = await readSheetWithParseRetry({
+    imageBase64: "AAAA", config: retryConfig(), fetchImpl, sleep: noSleep, budget: new Budget(10)
+  });
+  assert.equal(runs.a.response.rows.length, sheetJson.rows.length);
+  const pairs = joinSheets(runs.a.response, runs.b.response);
+  assert.equal(pairs.length, sheetJson.rows.length * sheetJson.components.length);
+});
+
+await test("a clean answer is not read twice", async () => {
+  let calls = 0;
+  const fetchImpl = async (url) => {
+    calls += 1;
+    return jsonResponse(String(url).includes("generativelanguage") ? geminiOk() : openRouterOk);
+  };
+  const runs = await readSheetWithParseRetry({
+    imageBase64: "AAAA", config: retryConfig(), fetchImpl, sleep: noSleep, budget: new Budget(10)
+  });
+  assert.equal(runs.parse_attempts.length, 1);
+  assert.equal(calls, 2);
+});
+
+await test("the attempts are capped and the last one is what gets recorded", async () => {
+  const fetchImpl = async (url) => jsonResponse(String(url).includes("generativelanguage") ? geminiProse : openRouterOk);
+  const runs = await readSheetWithParseRetry({
+    imageBase64: "AAAA", config: retryConfig(), fetchImpl, sleep: noSleep, budget: new Budget(10)
+  });
+  assert.equal(runs.parse_attempts.length, 3);
+  assert.equal(runs.a.status, "failed");
+  assert.equal(runs.parse_attempts[2].malformed, true);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

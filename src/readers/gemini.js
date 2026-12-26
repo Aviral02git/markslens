@@ -14,11 +14,17 @@ export const GEMINI_DEFAULT_MODEL = "gemini-flash-latest";
 // that answer mid-object, which reads as "response was not JSON" and loses the
 // whole sheet, so the cap is raised explicitly instead of left to the default.
 export const GEMINI_DEFAULT_MAX_OUTPUT_TOKENS = 65536;
+// Gemini 3 counts thinking tokens against the same output cap, and on a wide
+// sheet the thinking alone can eat it, which truncates the JSON. Reading a marks
+// grid is transcription, not reasoning, so the budget is zero by default and the
+// caller can raise it per attempt.
+export const GEMINI_DEFAULT_THINKING_BUDGET = 0;
 
 export async function readWithGemini(options) {
   const {
     apiKey, imageBase64, mimeType = "image/png", prompt,
     model = GEMINI_DEFAULT_MODEL, endpoint = GEMINI_ENDPOINT, reader = "A",
+    thinkingBudget = GEMINI_DEFAULT_THINKING_BUDGET,
     fetchImpl, budget, sleep, timeoutMs = HTTP_DEFAULTS.timeoutMs, retries = HTTP_DEFAULTS.retries
   } = options || {};
 
@@ -37,7 +43,8 @@ export async function readWithGemini(options) {
     generationConfig: {
       response_mime_type: "application/json",
       temperature: 0,
-      maxOutputTokens: Number((globalThis.process && globalThis.process.env && globalThis.process.env.GEMINI_MAX_OUTPUT_TOKENS) || GEMINI_DEFAULT_MAX_OUTPUT_TOKENS)
+      maxOutputTokens: Number((globalThis.process && globalThis.process.env && globalThis.process.env.GEMINI_MAX_OUTPUT_TOKENS) || GEMINI_DEFAULT_MAX_OUTPUT_TOKENS),
+      thinkingConfig: { thinkingBudget: Number(thinkingBudget) }
     }
   };
 

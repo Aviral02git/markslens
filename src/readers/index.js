@@ -5,7 +5,7 @@
 // for the teacher, and the run records the failure with the model name.
 
 import { Budget, HTTP_DEFAULTS } from "./http.js";
-import { readWithGemini, GEMINI_DEFAULT_MODEL } from "./gemini.js";
+import { readWithGemini, GEMINI_DEFAULT_MODEL, GEMINI_DEFAULT_THINKING_BUDGET } from "./gemini.js";
 import { readWithOpenRouter, OPENROUTER_DEFAULT_MODEL } from "./openrouter.js";
 import { readWithMistral, MISTRAL_DEFAULT_MODEL } from "./mistral.js";
 import { extractionPrompt } from "./prompt.js";
@@ -36,6 +36,7 @@ export function readerConfig(env = (globalThis.process && globalThis.process.env
       apiKey: env.MISTRAL_API_KEY || "",
       model: env.MISTRAL_MODEL || MISTRAL_DEFAULT_MODEL
     },
+    thinkingBudget: env.GEMINI_THINKING_BUDGET === undefined ? GEMINI_DEFAULT_THINKING_BUDGET : Number(env.GEMINI_THINKING_BUDGET),
     requestBudget: Number(env.READER_REQUEST_BUDGET || READER_DEFAULTS.requestBudget),
     timeoutMs: Number(env.READER_TIMEOUT_MS || READER_DEFAULTS.timeoutMs),
     retries: env.READER_RETRIES === undefined ? READER_DEFAULTS.retries : Number(env.READER_RETRIES)
@@ -75,12 +76,12 @@ export async function readBoth(options) {
   const shared = { fetchImpl, sleep, budget, timeoutMs: config.timeoutMs, retries: config.retries };
 
   const a = await readWithGemini({
-    apiKey: config.a.apiKey, model: config.a.model,
+    apiKey: config.a.apiKey, model: config.a.model, thinkingBudget: config.thinkingBudget,
     imageBase64, mimeType, prompt, ...shared
   });
   const b = config.b.provider === "google"
     ? await readWithGemini({
-        apiKey: config.b.apiKey, model: config.b.model, reader: "B",
+        apiKey: config.b.apiKey, model: config.b.model, reader: "B", thinkingBudget: config.thinkingBudget,
         imageBase64, mimeType, prompt, ...shared
       })
     : await readWithOpenRouter({
@@ -196,6 +197,35 @@ export async function readSheetWithTieBreak(options) {
     disagreed: disagreed.length,
     tieBreak: tieBreak(disagreed, c)
   };
+}
+
+// A model can answer a wide sheet with JSON that does not parse: truncated, or
+// wrapped in prose. That is worth one more attempt, not a lost sheet, so the same
+// sheet is read again with a different thinking budget. Each attempt replaces the
+// previous one whole, so a retry can never double-count a cell.
+export const PARSE_ATTEMPT_BUDGETS = [GEMINI_DEFAULT_THINKING_BUDGET, 1024, GEMINI_DEFAULT_THINKING_BUDGET];
+
+export function isMalformedAnswer(run) {
+  return Boolean(run && run.status === "failed" && /response was not JSON/.test(String(run.error || "")));
+}
+
+export async function readSheetWithParseRetry(options) {
+  const { config, ...rest } = options || {};
+  const attempts = [];
+  let runs = null;
+  for (let i = 0; i < PARSE_ATTEMPT_BUDGETS.length; i += 1) {
+    runs = await readSheetWithTieBreak({ ...rest, config: { ...config, thinkingBudget: PARSE_ATTEMPT_BUDGETS[i] } });
+    const malformed = isMalformedAnswer(runs.a) || isMalformedAnswer(runs.b);
+    attempts.push({
+      attempt: i + 1,
+      thinking_budget: PARSE_ATTEMPT_BUDGETS[i],
+      a: runs.a.status,
+      b: runs.b.status,
+      malformed
+    });
+    if (!malformed) break;
+  }
+  return { ...runs, parse_attempts: attempts };
 }
 
 export { Budget, extractionPrompt, readWithGemini, readWithOpenRouter, readWithMistral,
