@@ -250,5 +250,91 @@ test("an agreed dash writes nothing and needs no check", () => {
   assert.deepEqual(summariseFill(plan), { written: 0, needsCheck: 0, writtenAndChecked: 0, notWritten: 0 });
 });
 
+test("the roll number is never used to place a row in the roster", () => {
+  const roster = [{ admissionNo: "1", rollNo: "1", name: "Asha Rao" },
+                  { admissionNo: "2", rollNo: "2", name: "Bela Nair" }];
+  const sheetRows = [{ index: 0, admNo: "", rollNo: "2", name: "Zoya Kapoor" }];
+  const rec = reconcile(sheetRows, roster);
+  const d = rec.decisions[0];
+  const placed = d.status === "matched" && d.rosterIndex !== null ? roster[d.rosterIndex].name : null;
+  assert.notEqual(placed, "Bela Nair");
+});
+
+test("an ambiguous name is not written and keeps both candidates in the reason", () => {
+  const rowStatus = new Map([["1", { kind: "ambiguous_name",
+    candidates: [{ name: "Asha Rao", admissionNo: "1" }, { name: "Asha Rawat", admissionNo: "2" }],
+    reason: "two students in the roster could be this row: Asha Rao (1) or Asha Rawat (2); nothing was written for it" }]]);
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" }, rowStatus });
+  assert.equal(plan.writes.length, 0);
+  assert.equal(plan.checks.length, 1);
+  assert.match(plan.checks[0].reason, /Asha Rao/);
+  assert.equal(plan.checks[0].candidates.length, 2);
+});
+
+test("a row that is not in the roster keeps the numbers it carried", () => {
+  const rowStatus = new Map([["9", { kind: "not_in_roster",
+    reason: "this row is not in the roster on the page, so nothing was written for it" }]]);
+  const pairs = [{ admNo: "9", nameA: "Zoya Kapoor", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" }, rowStatus });
+  assert.equal(plan.writes.length, 0);
+  assert.match(plan.checks[0].reason, /it carried Conceptual Understanding 4/);
+});
+
+test("a row with no admission number is written under the number the roster gave it", () => {
+  const rowStatus = new Map([["name:zoyakapoor", { kind: "matched", rosterAdm: "77" }]]);
+  const pairs = [{ admNo: "", nameA: "Zoya Kapoor", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" }, rowStatus });
+  assert.equal(plan.writes.length, 1);
+  assert.equal(plan.writes[0].admNo, "77");
+  assert.equal(plan.checks.length, 0);
+});
+
+test("the roster's own order changes nothing about who is matched", () => {
+  const roster = [{ admissionNo: "1", rollNo: "1", name: "Asha Rao" },
+                  { admissionNo: "2", rollNo: "2", name: "Bela Nair" },
+                  { admissionNo: "3", rollNo: "3", name: "Chitra Sen" }];
+  const shuffled = [roster[2], roster[0], roster[1]];
+  const sheetRows = [{ index: 0, admNo: "2", name: "Bela Nair" },
+                     { index: 1, admNo: "", name: "Asha Rao" },
+                     { index: 2, admNo: "3", name: "Chitra Sen" }];
+  const a = reconcile(sheetRows, roster).decisions.map((d) => [d.sheetRow.name, d.status]);
+  const b = reconcile(sheetRows, shuffled).decisions.map((d) => [d.sheetRow.name, d.status]);
+  assert.deepEqual(a, b);
+  assert.deepEqual(reconcile(sheetRows, shuffled).decisions.map((d) => shuffled[d.rosterIndex].name),
+    ["Bela Nair", "Asha Rao", "Chitra Sen"]);
+});
+
+test("a row at the bottom of the paper still finds its place in the middle of the roster", () => {
+  const roster = [{ admissionNo: "1", rollNo: "1", name: "Asha Rao" },
+                  { admissionNo: "2", rollNo: "2", name: "Bela Nair" },
+                  { admissionNo: "9", rollNo: "3", name: "Late Admission" }];
+  const sheetRows = [{ index: 0, admNo: "9", name: "Late Admission" }];
+  const d = reconcile(sheetRows, roster).decisions[0];
+  assert.equal(d.status, "matched");
+  assert.equal(roster[d.rosterIndex].name, "Late Admission");
+});
+
+test("a name written surname first still matches the roster's first-name-first entry", () => {
+  const roster = [{ admissionNo: "1", rollNo: "1", name: "Asha Rao" }];
+  const sheetRows = [{ index: 0, admNo: "", name: "Rao Asha" }];
+  const d = reconcile(sheetRows, roster).decisions[0];
+  assert.equal(d.status, "matched");
+});
+
+test("two readers that return their rows in different orders are paired by admission number", () => {
+  const row = (adm, name) => ({ adm_no: { value: adm }, student_name: { value: name },
+    marks: { c1: { value: 4, confidence: 1 } } });
+  const A = { rows: [row("1", "Asha Rao"), row("2", "Bela Nair")] };
+  const B = { rows: [row("2", "Bela Nair"), row("1", "Asha Rao")] };
+  const pairs = compareSheets(A, B);
+  assert.equal(pairs.length, 2);
+  assert.deepEqual(pairs.map((p) => p.admNo), ["1", "2"]);
+  assert.ok(pairs.every((p) => p.cells.c1.status === "agreed"));
+});
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) process.exit(1);

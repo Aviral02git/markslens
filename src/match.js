@@ -44,6 +44,23 @@ export function similarity(sheetName, rosterName) {
   if (!a || !b) return 0;
   if (a === b) return 1;
 
+  // The words, in any order. A register often writes a surname first, or puts a
+  // middle name last, and neither changes who the child is.
+  const st0 = tokens(sheetName);
+  const rt0 = tokens(rosterName);
+  if (st0.length > 1 && rt0.length > 1 &&
+      [...st0].sort().join(" ") === [...rt0].sort().join(" ")) return 1;
+
+  // Every word of the shorter name appears in the longer one, again in any
+  // order: "Rao Asha" against "Asha Kumari Rao", or a single name against the
+  // full one. Close enough to be a candidate, not close enough to be a decision.
+  if (st0.length && rt0.length) {
+    const [short, long] = st0.length <= rt0.length ? [st0, rt0] : [rt0, st0];
+    const allThere = short.every((w) => long.some((x) => x === w ||
+      (w.length === 1 && x.startsWith(w)) || (x.length === 1 && w.startsWith(x))));
+    if (allThere && long.length > short.length) return 0.9;
+  }
+
   // full-name similarity on the collapsed form
   const maxLen = Math.max(a.length, b.length);
   const edit = 1 - levenshtein(a, b) / maxLen;
@@ -96,14 +113,17 @@ export function reconcile(sheetRows, roster, options = {}) {
     };
 
     const adm = String(row.admNo || "").trim();
-    const roll = String(row.rollNo || "").trim();
 
+    // Admission number first, then a name searched across the whole roster. The
+    // roll number is deliberately not used: a register written by hand puts a
+    // late-admitted child at the bottom, so a roll number on the sheet and a
+    // roll number in the ERP are not the same fact, and matching on it would
+    // quietly hand one child's marks to another.
     let idx = -1;
     if (adm) idx = roster.findIndex((r) => String(r.admissionNo).trim() === adm);
-    if (idx === -1 && roll) idx = roster.findIndex((r) => String(r.rollNo).trim() === roll);
     if (idx !== -1) {
       decision.rosterIndex = idx;
-      decision.method = adm ? "adm_exact" : "roll_exact";
+      decision.method = "adm_exact";
     } else {
       const cands = candidatesFor(row, roster);
       decision.candidates = cands.slice(0, 4).map((c) => ({

@@ -8,7 +8,7 @@
 // older flow and stays available as the other option.
 
 import { compareSheets } from "../src/agree.js";
-import { planFill, summariseFill } from "../src/fill-first.js";
+import { planFill, summariseFill, normLabel } from "../src/fill-first.js";
 import { reconcile } from "../src/match.js";
 import { checkArithmetic, checkRanges } from "../src/validate.js";
 import { readerFromTruth, rosterFromTruth } from "../src/stub-readers.js";
@@ -118,7 +118,47 @@ async function loadPhoto(prefix) {
 
 // --- run -------------------------------------------------------------------
 
+let frameWired = false;
+// The iframe's load event can fire before this module runs, so everything that
+// hangs off the frame is attached here, once, when run() first has a grid.
+function wireFrame() {
+  if (frameWired) return;
+  const { frame, G } = openGrid();
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  frameWired = true;
+  doc.addEventListener("click", (event) => {
+    const cell = event.target && event.target.closest ? event.target.closest("[data-check]") : null;
+    if (cell) el("check-now").textContent = cell.dataset.check;
+  }, true);
+  G.installSaveGuard(doc, () => {
+    state.saved = true;
+    const open = state.flow === "fill" ? state.checks.length : state.cards.filter((c) => !state.resolutions.has(c.id)).length;
+    el("fill-status").textContent = open
+      ? `Saved. ${open} cells are still unverified and are kept in the check list and in the MarksList export.`
+      : "Saved. Nothing was left unchecked.";
+  });
+}
+
+// The replica renders its grid after it has fetched its roster, so a grid is not
+// there the moment the iframe loads. Wait for one instead of giving up on it.
+async function waitForGrid(tries = 60) {
+  for (let i = 0; i < tries; i += 1) {
+    const { grid } = openGrid();
+    if (grid) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
+}
+
+let running = false;
 async function run() {
+  // The iframe can finish loading before this module does, in which case its
+  // load event is already gone. run() is called once at start for that case, and
+  // the guard keeps the two paths from filling twice.
+  if (running) return;
+  running = true;
+  try {
   const params = new URLSearchParams(location.search);
   const photo = params.get("photo");
   const loaded = photo ? await loadPhoto(photo) : await loadStub(el("sheet").value);
@@ -128,17 +168,58 @@ async function run() {
   el("reader-b").textContent = state.readerNames.b;
 
   const sheetRows = state.sheet.rows.map((r, i) => ({ index: i, admNo: String(r.admNo || ""), name: r.name || "" }));
-  const roster = photo
-    ? sheetRows.map((r) => ({ admissionNo: r.admNo, rollNo: "", name: r.name }))
-    : rosterFromTruth(state.sheet, state.rosterExtra);
+  // The roster to match against is the one already on the page, read from the
+  // grid itself. A photographed sheet is matched against the class list the
+  // school already has, not against itself, which is the whole point of the
+  // reconciliation: a name can sit anywhere in either list.
+  const { grid: rosterGrid } = openGrid();
+  const pageRoster = rosterGrid
+    ? window.MarkslensGrid.readRoster(rosterGrid).map((r) => ({
+        admissionNo: r.admissionNo, rollNo: r.rollNo, name: r.name
+      })).filter((r) => r.admissionNo)
+    : [];
+  const roster = pageRoster.length
+    ? pageRoster
+    : (photo ? sheetRows.map((r) => ({ admissionNo: r.admNo, rollNo: "", name: r.name }))
+             : rosterFromTruth(state.sheet, state.rosterExtra));
   state.rec = reconcile(sheetRows, roster);
+  state.rowStatus = rowStatusFrom(state.rec, roster);
 
   state.resolutions = new Map();
   state.autoAccepted = 0;
   state.saved = false;
   state.cards = buildCards(state.sheet, gridLabels());
+  wireFrame();
   if (state.flow === "fill") fillFirst();
   else renderStrict();
+  } finally {
+    running = false;
+  }
+}
+
+// What the roster made of each sheet row, keyed the way planFill asks for it:
+// the admission number when the sheet has one, otherwise the name. A row the
+// roster cannot place keeps its numbers in the check list and is never written.
+function rowStatusFrom(rec, roster) {
+  const out = new Map();
+  for (const d of rec.decisions) {
+    const adm = String(d.sheetRow.admNo || "").trim();
+    const key = adm || "name:" + normLabel(d.sheetRow.name || "");
+    if (d.status === "matched") {
+      out.set(key, { kind: "matched", rosterAdm: String(roster[d.rosterIndex].admissionNo) });
+    } else if (d.exception === "ambiguous_name") {
+      const names = (d.candidates || []).map((c) => `${c.name} (${c.admissionNo})`);
+      out.set(key, { kind: "ambiguous_name", candidates: d.candidates || [],
+        reason: `two students in the roster could be this row: ${names.join(" or ") || "no clear candidate"}; nothing was written for it` });
+    } else if (d.exception === "duplicate") {
+      out.set(key, { kind: "duplicate",
+        reason: "this student already appeared once on the sheet, so this second row was not written" });
+    } else {
+      out.set(key, { kind: "not_in_roster",
+        reason: "this row is not in the roster on the page, so nothing was written for it" });
+    }
+  }
+  return out;
 }
 
 // --- fill first ------------------------------------------------------------
@@ -156,7 +237,8 @@ function fillFirst() {
   G.clearChecks(frame.contentDocument);
   const labels = grid.components.map((c) => c.label);
   const components = state.sheet.components.map((c) => ({ key: c.key, label: c.label, header_text: c.label }));
-  state.plan = planFill({ pairs: state.pairs, components, gridLabels: labels, readerStatus: state.readerStatus });
+  state.plan = planFill({ pairs: state.pairs, components, gridLabels: labels,
+    readerStatus: state.readerStatus, rowStatus: state.rowStatus });
   const summary = summariseFill(state.plan);
 
   const { writes, skipped } = G.writeMarks(grid, state.plan.writes);
@@ -196,7 +278,8 @@ function renderChecks() {
   list.replaceChildren();
   list.className = "review check-list";
   el("review-title").textContent = "Checks";
-  const total = state.checks.length;
+  const total = state.checks.reduce((n, c) => n + (c.weight || 1), 0);
+  const cards = state.checks.length;
   const written = state.checks.filter((c) => c.written).length;
   const counter = el("counter");
   counter.textContent = total
@@ -208,7 +291,7 @@ function renderChecks() {
   bar.hidden = false;
   el("check-count").textContent = total ? `${total} cells need a check` : "nothing needs a check";
   el("check-now").textContent = total
-    ? `${written} of them already hold a number, ${total - written} are blank on purpose.`
+    ? `${cards} thing${cards === 1 ? "" : "s"} to settle: ${written} already hold${written === 1 ? "s" : ""} a number, ${total - written} cells are blank on purpose.`
     : "";
   el("next-check").disabled = !total;
 
@@ -218,7 +301,13 @@ function renderChecks() {
   el("export").hidden = false;
   el("export-checks").hidden = false;
 
-  for (const check of state.checks) {
+  // A row that could not be placed comes before a single cell that disagrees:
+  // it is the bigger thing for the teacher to settle.
+  const ROW_FIRST = new Set(["ambiguous_name", "not_in_roster", "duplicate", "no_adm"]);
+  const ordered = [...state.checks].sort((a, b) =>
+    (ROW_FIRST.has(b.kind) ? 1 : 0) - (ROW_FIRST.has(a.kind) ? 1 : 0));
+
+  for (const check of ordered) {
     const div = document.createElement("div");
     div.className = "card";
     const who = document.createElement("div");
@@ -233,6 +322,12 @@ function renderChecks() {
     d.className = "detail";
     d.textContent = check.reason;
     div.append(d);
+    if (check.candidates && check.candidates.length) {
+      const cands = document.createElement("div");
+      cands.className = "detail";
+      cands.textContent = "Could be: " + check.candidates.map((c) => `${c.name} (${c.admissionNo})`).join(" · ");
+      div.append(cands);
+    }
     if (check.element) {
       const jump = document.createElement("button");
       jump.type = "button";
@@ -258,16 +353,6 @@ el("next-check").addEventListener("click", () => {
   const check = state.checks.find((c) => c.element === element);
   state.nextAt += 1;
   jumpTo(element, check ? check.reason : "");
-});
-
-// A tap on a marked cell says why it is marked.
-el("frame").addEventListener("load", () => {
-  const doc = el("frame").contentDocument;
-  if (!doc) return;
-  doc.addEventListener("click", (event) => {
-    const cell = event.target && event.target.closest ? event.target.closest("[data-check]") : null;
-    if (cell) el("check-now").textContent = cell.dataset.check;
-  }, true);
 });
 
 // --- strict gate -----------------------------------------------------------
@@ -547,17 +632,18 @@ function exportRows() {
 el("export").addEventListener("click", () => {
   download(`${el("sheet").value}-markslist.csv`, exportRows());
   el("fill-status").textContent = state.flow === "fill"
-    ? `MarksList exported with a Check column: ${state.checks.length} cells marked as needing a check.`
+    ? `MarksList exported with a Check column: ${state.checks.reduce((n, c) => n + (c.weight || 1), 0)} cells marked as needing a check.`
     : "MarksList CSV exported.";
 });
 
 el("export-checks").addEventListener("click", () => {
-  const rows = [["Admission No","Name","Component","Written","Reason","Reader A","Reader B"]];
+  const rows = [["Admission No","Name","Component","Written","Reason","Reader A","Reader B","Cells"]];
   for (const c of state.checks) {
-    rows.push([c.admNo, c.name || "", c.label || "", c.written ? c.value : "", c.reason, c.a === undefined ? "" : c.a, c.b === undefined ? "" : c.b]);
+    rows.push([c.admNo, c.name || "", c.label || "", c.written ? c.value : "", c.reason,
+      c.a === undefined ? "" : c.a, c.b === undefined ? "" : c.b, c.weight || 1]);
   }
   download(`${el("sheet").value}-check-list.csv`, rows);
-  el("fill-status").textContent = `Check list exported: ${state.checks.length} cells.`;
+  el("fill-status").textContent = `Check list exported: ${state.checks.length} things to settle, ${state.checks.reduce((n, c) => n + (c.weight || 1), 0)} cells.`;
 });
 
 // --- buttons ---------------------------------------------------------------
@@ -622,19 +708,6 @@ el("revert").addEventListener("click", () => {
   el("revert").disabled = true;
 });
 
-// Save is not blocked. It says what it saved and what is still unchecked.
-el("frame").addEventListener("load", () => {
-  const { frame, G } = openGrid();
-  if (!frame.contentDocument) return;
-  G.installSaveGuard(frame.contentDocument, () => {
-    state.saved = true;
-    const open = state.flow === "fill" ? state.checks.length : state.cards.filter((c) => !state.resolutions.has(c.id)).length;
-    el("fill-status").textContent = open
-      ? `Saved. ${open} cells are still unverified and are kept in the check list and in the MarksList export.`
-      : "Saved. Nothing was left unchecked.";
-  });
-});
-
 // A class list for the grid can come from the page's own query, so a real
 // register can be run against its own students without their names in the repo.
 const pageQuery = new URLSearchParams(location.search);
@@ -644,7 +717,9 @@ if (pageQuery.get("roster")) {
 }
 
 fillSheetSelect();
+waitForGrid().then(() => run());
 el("frame").addEventListener("load", async () => {
+  await waitForGrid();
   await run();
   const params = new URLSearchParams(location.search);
   if (params.get("autofill") && state.flow === "strict") window.__autofill();

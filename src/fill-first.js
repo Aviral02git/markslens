@@ -68,7 +68,7 @@ function crossedIn(pair, comp) {
 // pairs: from compareSheets. components: [{key, label}]. gridLabels: the
 // component labels the open grid has a column for. readerStatus: {a, b} each
 // "ok" or "failed".
-export function planFill({ pairs, components, gridLabels, readerStatus }) {
+export function planFill({ pairs, components, gridLabels, readerStatus, rowStatus }) {
   const writes = [];
   const checks = [];
   const labelOf = new Map((components || []).map((c) => [c.key, c.label || c.header_text || c.key]));
@@ -83,14 +83,42 @@ export function planFill({ pairs, components, gridLabels, readerStatus }) {
     checks.push({ admNo, name, comp, label, kind, reason, ...(extra || {}) });
   };
 
+  const rowState = rowStatus instanceof Map ? rowStatus : new Map(Object.entries(rowStatus || {}));
+
   for (const pair of pairs || []) {
-    const admNo = String(pair.admNo || "").trim();
+    const sheetAdm = String(pair.admNo || "").trim();
     const name = pair.nameA || pair.nameB || "";
     const onlyOneRow = !pair.rowA || !pair.rowB;
+    const state = rowState.get(sheetAdm || "name:" + normLabel(name)) || null;
+    const values = Object.entries(pair.cells || {})
+      .map(([comp, cell]) => {
+        const v = cell && cell.value !== null && cell.value !== undefined ? cell.value : null;
+        return v === null ? null : `${labelOf.get(comp) || comp} ${v}`;
+      })
+      .filter(Boolean);
+    const carried = values.length ? ` (it carried ${values.join(", ")})` : "";
+
+    // A row the roster cannot place is still the teacher's row: it stays in the
+    // list with every number it carried, and nothing is written for it.
+    if (state && state.kind && state.kind !== "matched") {
+      // One card for the row, not one per column: the row is the thing to
+      // settle. Its cells still count in the "cells need a check" total.
+      const cells = Object.keys(pair.cells || {}).length;
+      checks.push({ admNo: sheetAdm, name, comp: null, label: "row", kind: state.kind,
+        reason: state.reason + carried, written: false, row: true, weight: cells,
+        candidates: state.candidates || [] });
+      continue;
+    }
+
+    // The admission number to write under is the roster's, which is how a row
+    // matched by name (a late admission, no number written in) still lands.
+    const admNo = String((state && state.rosterAdm) || sheetAdm).trim();
 
     if (!admNo) {
-      push("", name, null, "row", CHECK_KIND.NO_ADM,
-        "this row has no admission number on the sheet, so there is no row to write to", { written: false });
+      const cells = Object.keys(pair.cells || {}).length;
+      checks.push({ admNo: "", name, comp: null, label: "row", kind: CHECK_KIND.NO_ADM,
+        reason: "this row has no admission number on the sheet and no roster row to take one from" + carried,
+        written: false, row: true, weight: cells });
       continue;
     }
 
@@ -180,11 +208,13 @@ export function planFill({ pairs, components, gridLabels, readerStatus }) {
 
 export function summariseFill(plan) {
   const written = plan.writes.length;
-  const needsCheck = plan.checks.length;
+  // A row-level card stands for every cell in that row, so the count stays a
+  // count of cells while the list stays a list of things to settle.
+  const needsCheck = plan.checks.reduce((n, c) => n + (c.weight || 1), 0);
   return {
     written,
     needsCheck,
     writtenAndChecked: plan.checks.filter((c) => c.written).length,
-    notWritten: plan.checks.filter((c) => !c.written).length
+    notWritten: plan.checks.filter((c) => !c.written).reduce((n, c) => n + (c.weight || 1), 0)
   };
 }
