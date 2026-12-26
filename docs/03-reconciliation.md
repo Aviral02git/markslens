@@ -19,10 +19,11 @@ normaliseNumber(s):
 ## Match order
 
 1. Admission number exact. This is the normal case and it is exact on both sides. A hit here ends the search.
-2. Roll number exact, when the sheet carries one and it is unique in the roster.
-3. Name exact on the normalised form, for rows with no admission number.
-4. Name near-miss, only under the rules below.
-5. Nothing matched: the row becomes an exception, never an auto-match.
+2. Name exact on the normalised form, for rows with no admission number, searched across the whole roster.
+3. Name near-miss, only under the rules below.
+4. Nothing matched: the row becomes an exception, never an auto-match.
+
+The roll number is carried and never used to match. A register written by hand puts a late-admitted child at the bottom of the paper, so a roll number on the sheet and a roll number in the ERP are not the same fact, and matching on it could hand one child's marks to another. No step in the match uses the position of a row on the paper or in the roster.
 
 ## Near-miss rules
 
@@ -42,7 +43,7 @@ normaliseNumber(s):
 
 ## Determinism
 
-Matching runs in sheet order, and the roster is scanned in row order. Ties are broken by roster row index, so the same inputs always produce the same decisions and the same audit log. There is no randomness, no model call and no clock in the matching path.
+Each sheet row is matched on its own against the whole roster, in any order: the sheet order and the roster order can differ in every way, one name skipped, some in order, a middle name written last, a surname written first, and the result does not change. Where two candidates score the same, they are listed in roster order so the same inputs always produce the same decisions and the same audit log; that is a tie-break for reproducibility, not a positional assumption. There is no randomness, no model call and no clock in the matching path.
 
 ## Columns that cannot be mapped
 
@@ -57,7 +58,8 @@ A sheet may carry a column the ERP has no component for, and the ERP may show a 
 
 The rule has two halves: spelling and case are not different people, but two real candidates are never merged.
 
-- Admission number first, then roll number, then the name. A match on admission number ends the search and needs no human.
+- Admission number first, then the name anywhere in the roster. A match on admission number ends the search and needs no human.
+- A row the roster cannot place is kept as its own row, with every number it carried, and is never dropped, merged into a neighbour or written.
 - A name comparison runs on a normalised form that ignores case, repeated letters and spacing: "RITIKA", "ritikaa", "Ritika" and "Ritika S." all reduce to the same candidate set.
 - When the roster holds exactly one plausible candidate, the row auto-matches and the teacher is not asked. A single Ritika in the roster takes "RITIKA" and "Ritika S." without a question.
 - When the roster holds two or more plausible candidates, it stays an ambiguous_name exception, showing each candidate with its admission number and roll number, and the teacher picks with one tap.
