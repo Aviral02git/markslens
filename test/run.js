@@ -1,6 +1,6 @@
 // Unit tests for the pure modules. The DOM path is covered by test/harness.html.
 import assert from "node:assert/strict";
-import { compareCell } from "../src/agree.js";
+import { compareCell, compareSheets } from "../src/agree.js";
 import { reconcile } from "../src/match.js";
 import { checkArithmetic, checkRanges, checkCopyError, compareWithExisting } from "../src/validate.js";
 import { validateResponse } from "../src/contract.js";
@@ -149,6 +149,34 @@ test("the contract accepts a well-formed response", () => {
   };
   const res = validateResponse(good, ["a"]);
   assert.equal(res.ok, true);
+});
+
+test("a row with no admission number is matched by name, not dropped", () => {
+  const row = (adm, name, v) => ({
+    adm_no: { value: adm }, student_name: { value: name },
+    marks: { c1: { value: v, confidence: 1 } }
+  });
+  const A = { rows: [row("1", "A One", 4), row(null, "B Two", 5), row(null, "C Three", 3)] };
+  const B = { rows: [row("1", "A One", 4), row(null, "B Two", 5), row(null, "C Three", 3)] };
+  const pairs = compareSheets(A, B);
+  assert.equal(pairs.length, 3);
+  assert.equal(pairs[1].cells.c1.status, "agreed");
+  assert.equal(pairs[2].cells.c1.status, "agreed");
+});
+
+test("a row only one reader saw is kept, and every cell of it is a disagreement", () => {
+  const row = (adm, name, v) => ({
+    adm_no: { value: adm }, student_name: { value: name },
+    marks: { c1: { value: v, confidence: 1 } }
+  });
+  const A = { rows: [row("1", "A One", 4), row(null, "B Two", 5)] };
+  const B = { rows: [row("1", "A One", 4)] };
+  const pairs = compareSheets(A, B);
+  assert.equal(pairs.length, 2);
+  const onlyA = pairs.find((p) => p.nameA === "B Two");
+  assert.ok(onlyA);
+  assert.equal(onlyA.rowB, null);
+  assert.equal(onlyA.cells.c1.status, "disagree");
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);
