@@ -8,6 +8,8 @@
     "generate": "python3 eval/generate.py",
     "test": "node test/run.js && node test/readers.test.js",
     "bench": "node eval/bench.js",
-    "bench:live": "node eval/bench-live.js"
+    "bench:live": "node eval/bench-live.js",
+    "photo:intake": "python3 eval/photo-intake.py",
+    "photo:score": "python3 eval/score-real.py"
   }
 }
