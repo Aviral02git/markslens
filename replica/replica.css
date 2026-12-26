@@ -20,6 +20,8 @@ table.grid td:nth-child(3), table.grid th:nth-child(3) { min-width: 190px; }
 table.grid td.ro { color:#9aa5b2; background:#fbfcfe; }
 table.grid input[type="text"] { width:58px; padding:4px 6px; border:1px solid var(--line); border-radius:4px; font-size:13px; font-variant-numeric:tabular-nums; }
 table.grid input.written { background:#e8f3e8; outline:2px solid #4b9a4b; }
+table.grid input.needs-check { background:#fff4d6; outline:2px solid #d08a00; }
+table.grid input.needs-check.written { background:#fff4d6; outline:2px solid #d08a00; }
 table.grid select { font-size:12px; padding:3px 4px; border:1px solid var(--line); border-radius:4px; background:#fff; }
 .actions { margin-top:14px; display:flex; align-items:center; gap:12px; }
 #save { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:9px 22px; font-size:14px; font-weight:600; cursor:pointer; }

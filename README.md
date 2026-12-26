@@ -1,6 +1,6 @@
 # README skeleton (repo root)
 
-One photo of the paper marks list becomes the component grids in the school ERP. Two vision models read the sheet, the sheet's own arithmetic and ranges are checked, the rows are reconciled against the roster that is already on the ERP page, a teacher decides every disagreement and every exception, and the extension writes cells and stops. Nothing reaches the official record until the teacher presses the ERP's own Save.
+One photo of the paper marks list becomes the component grids in the school ERP. Two vision models read the sheet, the sheet's own arithmetic and ranges are checked, the rows are reconciled against the roster that is already on the ERP page, every number the readers produced is filled into the grid, the cells that need a person are marked where they sit with the reason, and the extension stops there. Nothing reaches the official record until the teacher presses the ERP's own Save.
 
 It is not OCR that copies a paper sheet. It is a check that stops a wrong mark becoming an official one, including when the paper sheet itself is wrong.
 

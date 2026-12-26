@@ -261,6 +261,34 @@
     }
   }
 
+  // A cell the teacher should look at after the fill, with the reason kept on
+  // the element so a hover or a tap can show it.
+  function markCheck(cells) {
+    for (const c of cells) {
+      if (!c || !c.element) continue;
+      c.element.classList.add("needs-check");
+      c.element.dataset.check = c.reason || "check this cell";
+      c.element.title = c.reason || "check this cell";
+    }
+  }
+
+  function clearChecks(doc) {
+    for (const el of doc.querySelectorAll(".needs-check")) {
+      el.classList.remove("needs-check");
+      delete el.dataset.check;
+      el.removeAttribute("title");
+    }
+  }
+
+  function cellFor(grid, admNo, componentLabel) {
+    const roster = readRoster(grid);
+    const row = roster.find((r) => String(r.admissionNo).trim() === String(admNo).trim());
+    if (!row) return null;
+    const col = componentColumn(grid, componentLabel);
+    if (!col) return null;
+    return inputFor(grid, row.rowIndex, col.index);
+  }
+
   function revert(writes) {
     for (const w of writes) {
       setCellValue(w.element, w.before);
@@ -285,7 +313,7 @@
   const api = {
     SYNONYMS, norm, classify, findGrid, rawGrid, suggestMapping, applyMapping,
     readRoster, writeMarks, verify,
-    highlight, revert, installSaveGuard, setCellValue, componentColumn, inputFor
+    highlight, markCheck, clearChecks, cellFor, revert, installSaveGuard, setCellValue, componentColumn, inputFor
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else globalThis.MarkslensGrid = api;

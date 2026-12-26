@@ -14,6 +14,7 @@ const state = {
   subject: "Mathematics",
   component: SUBJECTS.Mathematics[0].key,
   view: "single",
+  rosterOverride: null,
   marks: {},          // key: `${subject}|${section}|${component}|${admNo}` -> value
   absent: {},         // key: `${subject}|${section}|${component}|${admNo}` -> bool
   leave: {}
@@ -34,6 +35,10 @@ function components() {
 }
 
 function roster() {
+  // A class list handed in through ?roster=<url> replaces the demo list, so the
+  // confirm screen can be run against a real register's own students without
+  // putting their names in this repo.
+  if (state.rosterOverride) return state.rosterOverride;
   return ROSTERS[`${state.subject}|${state.section}`] || [];
 }
 
@@ -275,7 +280,11 @@ function renderGrid() {
 
 function renderStatus() {
   const rows = roster();
-  const filled = rows.filter((s) => readMark(state.component, s.admNo) !== "").length;
+  // Count the columns on screen: one component in the single view, every
+  // component in the all view, so the header never says 11 after 61 cells went in.
+  const shown = state.view === "all" ? components() : components().filter((c) => c.key === state.component);
+  let filled = 0;
+  for (const s of rows) for (const c of shown) if (readMark(c.key, s.admNo) !== "") filled += 1;
   els.status.textContent = `${state.subject} ${state.section} · ${state.exam} · ${rows.length} students · ${filled} marks filled · ${components().length} components`;
 }
 
@@ -314,6 +323,14 @@ if (q.get("section") && ROSTERS[state.subject + "|" + q.get("section")]) state.s
 if (q.get("view") === "all" || q.get("view") === "single") state.view = q.get("view");
 if (q.get("component") && components().some((c) => c.key === q.get("component"))) state.component = q.get("component");
 if (q.get("section")) state.klass = q.get("section").split("-")[0];
+
+if (q.get("roster")) {
+  const list = await (await fetch(q.get("roster"))).json();
+  state.rosterOverride = list.map((r, i) => ({
+    admNo: String(r.admissionNo || r.admNo || ""), rollNo: String(i + 1), name: r.name || ""
+  })).filter((r) => r.admNo);
+  state.section = q.get("section") || state.section;
+}
 
 seedExisting();
 render();

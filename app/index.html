@@ -11,13 +11,17 @@
   <div class="title">Marks capture <span>confirm screen</span></div>
   <div class="controls">
     <label>Sheet <select id="sheet"></select></label>
+    <label>Flow <select id="flow">
+      <option value="fill">Fill everything, verify after</option>
+      <option value="strict">Ask before writing</option>
+    </select></label>
     <label>Grid <select id="grid">
       <option value="Mathematics|8-B">Mathematics 8-B</option>
       <option value="Mathematics|8-A">Mathematics 8-A</option>
       <option value="English|7-A">English 7-A</option>
       <option value="Science|9-A">Science 9-A</option>
     </select></label>
-    <button id="run" class="primary" type="button">Run both readers</button>
+    <button id="run" class="primary" type="button">Read and fill</button>
     <span id="mode" class="pill">stub readers, no model keys</span>
   </div>
 </header>
@@ -35,7 +39,7 @@
 
   <section class="col review-col">
     <div class="review-head">
-      <h2>Decisions</h2>
+      <h2 id="review-title">Checks</h2>
       <span id="counter" class="counter">-</span>
     </div>
     <div id="review" class="review"></div>
@@ -45,13 +49,19 @@
       <button id="fill" type="button" disabled>Fill the grid (all decided)</button>
       <button id="revert" type="button" disabled>Revert</button>
       <button id="export" type="button">Export MarksList</button>
+      <button id="export-checks" type="button">Export check list</button>
       <span id="fill-status" class="status"></span>
     </div>
   </section>
 
   <section class="col grid-col">
     <h2>Grid</h2>
-    <iframe id="frame" src="../replica/index.html"></iframe>
+    <div id="check-bar" class="check-bar" hidden>
+      <span id="check-count">0 cells need a check</span>
+      <span id="check-now" class="check-now"></span>
+      <button id="next-check" type="button">Next</button>
+    </div>
+    <iframe id="frame" src="../replica/index.html?view=all"></iframe>
   </section>
 </main>
 <script src="../extension/grid.js"></script>

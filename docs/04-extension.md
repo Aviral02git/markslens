@@ -117,7 +117,9 @@ Before writing, the extension stores the previous value of each cell it will tou
 
 ## What the teacher actually has to decide
 
-Confirming every cell would cost the time the tool is meant to save, so the confirm screen only asks about cells where a person adds something:
+The default order is fill first, verify after: every number the readers produced goes into the grid in one action, the cells worth a second look are marked in place in amber with the reason on the cell, and one line above the grid counts them ("11 cells need a check") with a next button that walks the list. Save is allowed with those cells still marked, and both exports carry the list, so the check can happen later than the entry. A teacher's work is then proportional to the exceptions, not to the class.
+
+The strict order is still there as the other option, for anyone who wants nothing written before a person has seen it. In that order the confirm screen asks about cells where a person adds something:
 
 - A cell both readers agree on is accepted without a card, including an agreed dash or blank. The screen counts those separately ("73 cells agreed, no decision needed") so the number is visible rather than hidden.
 - A card appears for a reader disagreement, a cell either reader was unsure about, a crossed-out entry, an ambiguous or missing name, a column the open grid does not have, and a total that does not add up.

@@ -1,6 +1,7 @@
 // Unit tests for the pure modules. The DOM path is covered by test/harness.html.
 import assert from "node:assert/strict";
 import { compareCell, compareSheets } from "../src/agree.js";
+import { planFill, summariseFill } from "../src/fill-first.js";
 import { reconcile } from "../src/match.js";
 import { checkArithmetic, checkRanges, checkCopyError, compareWithExisting } from "../src/validate.js";
 import { validateResponse } from "../src/contract.js";
@@ -177,6 +178,76 @@ test("a row only one reader saw is kept, and every cell of it is a disagreement"
   assert.ok(onlyA);
   assert.equal(onlyA.rowB, null);
   assert.equal(onlyA.cells.c1.status, "disagree");
+});
+
+const COMPONENTS = [{ key: "c1", label: "Conceptual Understanding" }, { key: "c2", label: "Spatial Reasoning" }];
+const GRID = ["Conceptual Understanding", "Spatial Relationships"];
+
+test("fill first writes an agreed cell and marks nothing", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "agreed", value: 4, a: 4, b: 4, confidence: 0.99 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes.length, 1);
+  assert.equal(plan.writes[0].componentLabel, "Conceptual Understanding");
+  assert.equal(plan.checks.length, 0);
+});
+
+test("a disagreement is written from reader A and marked with both readings", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "disagree", value: null, a: 5, b: 4, confidence: 0.9 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes[0].value, 5);
+  assert.equal(plan.checks.length, 1);
+  assert.match(plan.checks[0].reason, /A read 5 and B read 4/);
+});
+
+test("a crossed-out entry is never written, only marked", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: { c1: { crossed_out: true } } }, rowB: { marks: {} },
+    cells: { c1: { status: "agreed", value: 3, a: 3, b: 3, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes.length, 0);
+  assert.equal(plan.checks[0].kind, "crossed_out");
+});
+
+test("one reader down still fills the sheet, and marks every cell as one-reader", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "disagree", value: null, a: 5, b: null, confidence: 0 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "failed" } });
+  assert.equal(plan.writes.length, 1);
+  assert.equal(plan.writes[0].value, 5);
+  assert.equal(plan.checks[0].kind, "one_reader");
+  assert.match(plan.checks[0].reason, /only one reader ran/);
+});
+
+test("a row with no admission number is marked, not written", () => {
+  const pairs = [{ admNo: "", rowA: { marks: {} }, rowB: { marks: {} }, nameA: "Someone",
+    cells: { c1: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes.length, 0);
+  assert.equal(plan.checks[0].kind, "no_adm");
+});
+
+test("a register header and a grid column with different words are the same column", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c2: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes[0].componentLabel, "Spatial Relationships");
+  assert.equal(plan.checks.length, 0);
+});
+
+test("a column the grid does not have is reported, never written", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c9: { status: "agreed", value: 4, a: 4, b: 4, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: [...COMPONENTS, { key: "c9", label: "Notebook" }], gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.equal(plan.writes.length, 0);
+  assert.equal(plan.checks[0].kind, "unmapped");
+});
+
+test("an agreed dash writes nothing and needs no check", () => {
+  const pairs = [{ admNo: "1", rowA: { marks: {} }, rowB: { marks: {} },
+    cells: { c1: { status: "absent", value: null, a: null, b: null, confidence: 1 } } }];
+  const plan = planFill({ pairs, components: COMPONENTS, gridLabels: GRID, readerStatus: { a: "ok", b: "ok" } });
+  assert.deepEqual(summariseFill(plan), { written: 0, needsCheck: 0, writtenAndChecked: 0, notWritten: 0 });
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);
