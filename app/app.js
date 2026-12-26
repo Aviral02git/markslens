@@ -49,8 +49,41 @@ async function run() {
   const gridLabels = (SUBJECTS[gridSubject] || []).map((c) => c.label);
 
   state.resolutions = new Map();
+  state.autoAccepted = 0;
   state.cards = buildCards(sheet, gridLabels);
   render();
+}
+
+// Statuses where the two readers already agree, so no human input is needed.
+const AUTO_STATUS = new Set(["agreed", "absent", "blank"]);
+
+// Cards a bulk accept may resolve on the teacher's behalf: the readers agreed
+// and only the readers' own confidence was short, or the cell is empty.
+// A crossed-out entry, a real conflict, an ambiguous name and a wrong total all
+// stay with the human, because a default there would be a guess.
+const BULK_KINDS = new Set(["low_confidence", "absent", "blank", "no_mark"]);
+
+function bulkResolution(card) {
+  switch (card.kind) {
+    case "low_confidence": return { action: "accept", value: card.value, actor: "bulk" };
+    case "absent": return { action: "absent", actor: "bulk" };
+    case "blank":
+    case "no_mark": return { action: "blank", actor: "bulk" };
+    default: return null;
+  }
+}
+
+function acceptAllAgreed() {
+  let resolved = 0;
+  for (const card of state.cards) {
+    if (state.resolutions.has(card.id)) continue;
+    const resolution = bulkResolution(card);
+    if (!resolution) continue;
+    state.resolutions.set(card.id, resolution);
+    resolved += 1;
+  }
+  render();
+  return resolved;
 }
 
 function buildCards(sheet, gridLabels) {
@@ -98,7 +131,9 @@ function buildCards(sheet, gridLabels) {
         continue;
       }
       const crossed = pair.rowA && pair.rowA.marks[comp] && pair.rowA.marks[comp].crossed_out;
-      if (cell.status === "agreed" && !crossed) continue;
+      // Both readers agreeing is the decision. A dash or a blank they both see is
+      // the same kind of agreement, so those cells never reach the teacher either.
+      if (AUTO_STATUS.has(cell.status) && !crossed) { state.autoAccepted += 1; continue; }
       cards.push({
         id: "cell|" + pair.admNo + "|" + comp,
         kind: cell.status === "agreed" ? "crossed_out" : cell.status,
@@ -126,9 +161,15 @@ function render() {
   review.replaceChildren();
   const open = state.cards.filter((c) => !state.resolutions.has(c.id)).length;
   const counter = el("counter");
-  counter.textContent = open ? `${open} decisions left` : "every row decided";
+  const auto = state.autoAccepted || 0;
+  const autoText = auto ? ` · ${auto} cells agreed, no decision needed` : "";
+  counter.textContent = (open ? `${open} decisions left` : "every row decided") + autoText;
   counter.className = "counter " + (open ? "locked" : "done");
-  el("fill").disabled = open > 0 || !state.cards.length;
+  // The strict button needs every card decided. The bulk button does not: it
+  // writes what is settled and says how many cells are still waiting.
+  el("fill").disabled = open > 0 || (!state.cards.length && !auto);
+  const bulk = el("fill-agreed");
+  if (bulk) bulk.disabled = !state.cards.length && !auto;
 
   for (const card of state.cards) {
     const resolved = state.resolutions.get(card.id);
@@ -246,6 +287,22 @@ function decisionsForGrid() {
   }
   return out;
 }
+
+el("accept-agreed").addEventListener("click", () => {
+  const resolved = acceptAllAgreed();
+  const left = state.cards.filter((c) => !state.resolutions.has(c.id)).length;
+  el("fill-status").textContent = resolved
+    ? `${resolved} accepted in one go. ${left} still need you: the ones where the readers disagreed, a cell was crossed out, a name was ambiguous or a total did not add up.`
+    : "Nothing to accept in bulk: every remaining card is a real conflict.";
+});
+
+el("fill-agreed").addEventListener("click", () => {
+  acceptAllAgreed();
+  el("fill").disabled = false;
+  el("fill").click();
+  const left = state.cards.filter((c) => !state.resolutions.has(c.id)).length;
+  if (left) el("fill-status").textContent += ` ${left} cells still waiting on a decision and were not written.`;
+});
 
 el("run").addEventListener("click", run);
 el("grid").addEventListener("change", () => {

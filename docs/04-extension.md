@@ -114,3 +114,12 @@ Before writing, the extension stores the previous value of each cell it will tou
 5. Press the replica's Save and confirm the toast, and confirm the extension recorded the press and did nothing else.
 
 > **Unverified.** The real ERP's DOM and framework. The header-based detection, the native setter and the read-back check are chosen because they survive either React or Angular, but they are proven on the replica only.
+
+## What the teacher actually has to decide
+
+Confirming every cell would cost the time the tool is meant to save, so the confirm screen only asks about cells where a person adds something:
+
+- A cell both readers agree on is accepted without a card, including an agreed dash or blank. The screen counts those separately ("73 cells agreed, no decision needed") so the number is visible rather than hidden.
+- A card appears for a reader disagreement, a cell either reader was unsure about, a crossed-out entry, an ambiguous or missing name, a column the open grid does not have, and a total that does not add up.
+- **Accept all agreed** resolves the low-confidence and empty-cell cards in one click. **Fill all agreed** accepts and writes in the same action. Both leave real conflicts unwritten and say how many cells are still waiting.
+- Crossed-out entries are never bulk-accepted: which value the paper meant is a judgement only the teacher can make.
