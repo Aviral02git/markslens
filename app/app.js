@@ -270,6 +270,8 @@ el("fill").addEventListener("click", () => {
   const verified = G.verify(writes);
   G.highlight(verified.filter((w) => w.ok));
   state.writes = verified;
+  const replica = frame.contentWindow && frame.contentWindow.MarkslensReplica;
+  if (replica && typeof replica.refreshStatus === "function") replica.refreshStatus();
   el("fill-status").textContent =
     `${verified.filter((w) => w.ok).length} cells written and read back for ${open.join(", ")}, ${skipped.length} skipped, ` +
     `${waiting} waiting for their component's grid. Not saved: the teacher presses Save.`;

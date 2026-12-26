@@ -73,3 +73,18 @@ POST /api/read
 5. Deadline: Monday 28 Dec, 7 PM IST. Submit with time to spare; the form is the only thing that counts.
 
 > **Unverified.** Deliverables, submission format and judging criteria were not published on 24 Dec 2026. #project-submissions says the form, deadline and deliverables will be posted by organizers, so this checklist is re-read at kickoff.
+
+## Live demo
+
+The confirm screen is deployed as a static site on Cloudflare Workers, from `deploy/`:
+
+```bash
+./deploy/build-public.sh
+cd deploy && npx wrangler deploy
+```
+
+https://markslens.04aviral-mishra.workers.dev serves the app, the replica grid, the
+synthetic sheets and their ground truth. It is the stub-reader build: the header
+pill says "stub readers, no model keys" and no key is in the page. The flow on that
+page is the real one, driven end to end in a browser: run both readers, decide the
+exceptions, fill the open grid, read the cells back, export the MarksList.

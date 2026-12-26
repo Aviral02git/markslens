@@ -279,6 +279,11 @@ function renderStatus() {
   els.status.textContent = `${state.subject} ${state.section} · ${state.exam} · ${rows.length} students · ${filled} marks filled · ${components().length} components`;
 }
 
+// The confirm screen writes into this grid from outside, so it needs a way to
+// ask the header to recount what is filled. Without this the count stays at
+// whatever it was when the page loaded, which reads as if nothing was written.
+window.MarkslensReplica = { refreshStatus: renderStatus };
+
 function render() {
   renderFilters();
   renderGrid();

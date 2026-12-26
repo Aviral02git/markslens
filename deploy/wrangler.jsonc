@@ -1,0 +1,9 @@
+{
+  // Static site on Cloudflare Workers: files only, no worker script, no bindings.
+  "name": "markslens",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "none"
+  }
+}
