@@ -50,7 +50,9 @@ const CANON = new Map();
 for (const group of ALIASES) for (const name of group) CANON.set(name, group[0]);
 
 export function canonicalLabel(s) {
-  const flat = normLabel(s);
+  // "SPATIAL RELATIONSHIP (5)" and "Spatial Relationships" are the same column:
+  // a register prints the maximum in brackets after the column name.
+  const flat = normLabel(String(s || "").replace(/\(\s*\d+\s*\)/g, " "));
   return CANON.get(flat) || flat;
 }
 
