@@ -86,11 +86,15 @@ for (const resp of sides) {
     const name = String((row.student_name && row.student_name.value) || "").trim();
     const nameKey = normLabel(name);
     let key = adm || `name:${nameKey}`;
-    if (!adm && byName.has(nameKey)) key = byName.get(nameKey);
-    if (adm && !rows.has(key) && byName.has(nameKey)) {
-      // the same child read with a different admission number in the two crops
-      const other = byName.get(nameKey);
-      if (other && other !== key) key = other;
+    if (!adm) {
+      // A crop row with no admission number joins an admission row when the name
+      // is the same person: exact first, then a slip of one or two letters.
+      if (byName.has(nameKey)) key = byName.get(nameKey);
+      else {
+        for (const [otherKey, otherName] of byName) {
+          if (!otherKey.startsWith("name:") && distance(nameKey, otherName) <= 2) { key = otherKey; break; }
+        }
+      }
     }
     const cur = rows.get(key) || { adm_no: { value: adm || null, confidence: 1 },
       student_name: { value: name, confidence: 1 }, marks: {} };
@@ -111,11 +115,11 @@ for (const resp of sides) {
 
 const merged = {
   header: { session: "", subject: "", section: "" },
-  components: columns.map((c, i) => ({ key: `k${i + 1}`, header_text: c.header_text, max_marks: c.max_marks })),
+  components: columns.map((c, i) => ({ key: `c${i + 1}`, header_text: c.header_text, max_marks: c.max_marks })),
   rows: [...rows.values()]
 };
 // rekey marks to the component keys the rest of the pipeline expects
-const nameToKey = new Map(columns.map((c, i) => [c.name, `k${i + 1}`]));
+const nameToKey = new Map(columns.map((c, i) => [c.name, `c${i + 1}`]));
 for (const row of merged.rows) {
   const marks = {};
   for (const [name, cell] of Object.entries(row.marks)) {
