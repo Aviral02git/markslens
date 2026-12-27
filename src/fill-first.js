@@ -71,6 +71,7 @@ function crossedIn(pair, comp) {
 export function planFill({ pairs, components, gridLabels, readerStatus, rowStatus }) {
   const writes = [];
   const checks = [];
+  const unmapped = new Map();
   const labelOf = new Map((components || []).map((c) => [c.key, c.label || c.header_text || c.key]));
   // The grid's own spelling wins: a sheet header in capitals and a grid column
   // in title case are the same column.
@@ -84,6 +85,23 @@ export function planFill({ pairs, components, gridLabels, readerStatus, rowStatu
   };
 
   const rowState = rowStatus instanceof Map ? rowStatus : new Map(Object.entries(rowStatus || {}));
+
+  // A column one reader never read at all (it dropped three total columns, for
+  // example) is one fact about the page, not nineteen conflicts. Those cells are
+  // written from the reader that did read them and covered by a page flag.
+  const coverage = new Map();
+  for (const pair of pairs || []) {
+    for (const [comp, cell] of Object.entries(pair.cells || {})) {
+      const c = coverage.get(comp) || { a: 0, b: 0 };
+      if (cell && cell.a !== null && cell.a !== undefined) c.a += 1;
+      if (cell && cell.b !== null && cell.b !== undefined) c.b += 1;
+      coverage.set(comp, c);
+    }
+  }
+  const oneReaderColumn = (comp) => {
+    const c = coverage.get(comp);
+    return Boolean(c) && ((c.a > 0 && c.b === 0) || (c.b > 0 && c.a === 0));
+  };
 
   for (const pair of pairs || []) {
     const sheetAdm = String(pair.admNo || "").trim();
@@ -129,8 +147,10 @@ export function planFill({ pairs, components, gridLabels, readerStatus, rowStatu
       const crossed = crossedIn(pair, comp);
 
       if (!inGrid) {
-        push(admNo, name, comp, label, CHECK_KIND.UNMAPPED,
-          `"${label}" is not a column in the open grid, so it was not written`, { written: false });
+        // One card per column the grid does not have, not one per cell: the
+        // column is the decision, and a page with three total columns would
+        // otherwise fill the list with fifty-seven identical cards.
+        unmapped.set(label, (unmapped.get(label) || 0) + 1);
         continue;
       }
       if (crossed) {
@@ -144,6 +164,13 @@ export function planFill({ pairs, components, gridLabels, readerStatus, rowStatu
         push(admNo, name, comp, gridLabel, CHECK_KIND.ROW_ONLY_ONE_READER,
           "only one reader found this row, so every cell in it needs a look",
           { written: false });
+        continue;
+      }
+
+      if (bothRan && oneReaderColumn(comp)) {
+        const v = cell.a !== null && cell.a !== undefined ? cell.a : cell.b;
+        if (v === null || v === undefined) continue;
+        writes.push({ admNo, componentLabel: gridLabel, value: v });
         continue;
       }
 
@@ -203,6 +230,12 @@ export function planFill({ pairs, components, gridLabels, readerStatus, rowStatu
       }
     }
   }
+  for (const [label, cells] of unmapped) {
+    checks.push({ admNo: "", name: "", comp: null, label, kind: CHECK_KIND.UNMAPPED,
+      reason: `"${label}" is not a column in the open grid, so ${cells} cell${cells === 1 ? "" : "s"} were not written`,
+      written: false, row: true, weight: cells });
+  }
+
   return { writes, checks };
 }
 

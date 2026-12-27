@@ -22,11 +22,14 @@ export function compareCell(cellA, cellB, max) {
   if (dashA && dashB) return { status: "absent", value: null, a, b, confidence: Math.min(ca, cb) };
   if (blankA && blankB) return { status: "blank", value: null, a, b, confidence: Math.min(ca, cb) };
   if (a !== null && b !== null && a === b) {
-    if (Math.min(ca, cb) < MIN_CONFIDENCE) {
-      return { status: "low_confidence", value: a, a, b, confidence: Math.min(ca, cb) };
-    }
     if (a < 0 || a > max) return { status: "range_fail", value: a, a, b, confidence: Math.min(ca, cb) };
-    return { status: "agreed", value: a, a, b, confidence: Math.min(ca, cb) };
+    // Two independent readers landing on the same number is the signal. The
+    // confidence a model states about its own reading of a photograph is mostly
+    // noise: measured on four real register pages, it put every single agreement
+    // below the old 0.92 floor while the values matched. The floor stays in the
+    // record, it no longer sends an agreement to the teacher.
+    const low = Math.min(ca, cb) < MIN_CONFIDENCE;
+    return { status: "agreed", value: a, a, b, confidence: Math.min(ca, cb), low_confidence: low };
   }
   if (a === null && b === null) return { status: "illegible", value: null, a, b, confidence: Math.min(ca, cb) };
   return { status: "disagree", value: null, a, b, confidence: Math.min(ca, cb) };

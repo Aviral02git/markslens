@@ -38,9 +38,13 @@ test("a blank from both readers is blank, not absent", () => {
   assert.equal(r.status, "blank");
 });
 
-test("a low-confidence agreement goes to a human", () => {
+test("a low-confidence agreement is accepted, and says so in the record", () => {
+  // Two readers landing on the same number is the signal; the stated confidence
+  // on a photograph is not. Measured on four real register pages, every single
+  // agreement came in below the old 0.92 floor while the values matched.
   const r = compareCell({ value: 4, confidence: 0.6 }, { value: 4, confidence: 0.9 }, 5);
-  assert.equal(r.status, "low_confidence");
+  assert.equal(r.status, "agreed");
+  assert.equal(r.low_confidence, true);
 });
 
 test("out of range is flagged, not clamped", () => {
